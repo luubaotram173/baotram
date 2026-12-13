@@ -1,14 +1,15 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hội Ngộ Ants House 2026 – 2027</title>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#1a1216"/>
+<title>ANTS HOUSE · Hội Ngộ 2026–2027</title>
 
-<!-- GitHub Pages: tự động fallback ảnh từ repo gốc nếu đường dẫn tương đối lỗi -->
+<!-- GitHub Pages: tự động fallback ảnh sang raw.githubusercontent nếu đường dẫn tương đối lỗi -->
 <script>
 (function () {
-  if (!/^(?:baotram)\.github\.io$/i.test(location.hostname)) return;
+  if (!/^(?:ductai26)\.github\.io$/i.test(location.hostname)) return;
   var repoPath = '/Hoi-Ngo-Ants-House-2026-2027/ANH/';
   var rawBase = 'https://raw.githubusercontent.com/DUCTAI26/Hoi-Ngo-Ants-House-2026-2027/main/ANH/';
   document.addEventListener('error', function (event) {
@@ -28,27 +29,23 @@
 })();
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Caveat:wght@600&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet"/>
 
 <style>
 :root {
-  /* Giữ tông vàng chủ đạo nhưng tăng tương phản rõ rệt để chữ và khung nổi bật */
-  --gold-bg-light: #fdf2c5;
-  --gold-bg-mid: #f6dc84;
-  --gold-bg-deep: #e8be4e;
-  --card-surface: rgba(255, 251, 238, 0.96);
-  --card-surface-warm: #fff6db;
-  --ink-primary: #3b1314;       /* Nâu đỏ đậm cực rõ trên nền vàng */
-  --ink-secondary: #5e2c14;     /* Nâu ấm dễ đọc */
-  --ink-muted: #7a4923;
-  --crimson: #9e1b20;           /* Điểm nhấn đỏ lễ hội Ants House */
-  --crimson-dark: #6e1014;
-  --gold-accent: #b87414;
-  --gold-bright: #f5c654;
-  --border-gold: rgba(168, 108, 22, 0.42);
-  --shadow-card: 0 18px 45px rgba(74, 28, 10, 0.16), 0 4px 12px rgba(74, 28, 10, 0.08);
+  --bg-outer: #140e12;
+  --bg-main: #1d1419;
+  --card-cream: #fff9ee;
+  --card-warm: #f6e7cb;
+  --ink-dark: #3b2316;
+  --ink-body: #593824;
+  --text-light: #fdf4e3;
+  --text-muted: #decbb2;
+  --gold: #f2c36b;
+  --gold-deep: #b87a1e;
+  --crimson: #8f1d22;
 }
 
 * { box-sizing: border-box; }
@@ -57,492 +54,340 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  min-height: 100vh;
-  color: var(--ink-primary);
-  font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
-  background:
-    radial-gradient(circle at 15% 15%, rgba(255, 250, 224, 0.9) 0%, transparent 45%),
-    radial-gradient(circle at 85% 25%, rgba(255, 233, 153, 0.85) 0%, transparent 50%),
-    linear-gradient(160deg, var(--gold-bg-light) 0%, var(--gold-bg-mid) 52%, var(--gold-bg-deep) 100%) fixed;
+  background: radial-gradient(circle at 50% 0%, #2d1b22 0%, #140e12 55%, #0d090b 100%);
+  color: var(--text-light);
+  font-family: 'Be Vietnam Pro', Arial, sans-serif;
   overflow-x: hidden;
-  line-height: 1.65;
+  min-height: 100vh;
 }
 
-/* Họa tiết chìm tinh tế tạo chiều sâu không làm rối chữ */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.25;
-  background-image:
-    radial-gradient(circle at 20px 20px, rgba(184, 116, 20, 0.22) 2px, transparent 2.5px),
-    radial-gradient(circle at 60px 60px, rgba(158, 27, 32, 0.16) 1.5px, transparent 2px);
-  background-size: 80px 80px;
-}
-
-/* Canvas lề động: pháo hoa + giấy trang trí kim tuyến */
-#fxCanvas {
+/* Canvas pháo hoa & hoa giấy động ở lề ngoài và nền */
+#celebrationCanvas {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
+  z-index: 0;
   pointer-events: none;
-  z-index: 40;
 }
 
-/* Trình phát nhạc YouTube ẩn + nút điều khiển nổi góc phải */
-#ytbox {
-  position: fixed;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  pointer-events: none;
+/* Khung nội dung chính ở giữa */
+main {
+  position: relative;
+  z-index: 2;
+  max-width: 860px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, rgba(29, 20, 25, 0.92) 0%, rgba(36, 23, 28, 0.95) 50%, rgba(25, 17, 21, 0.96) 100%);
+  border-left: 1px solid rgba(242, 195, 107, 0.22);
+  border-right: 1px solid rgba(242, 195, 107, 0.22);
+  box-shadow: 0 0 90px rgba(0, 0, 0, 0.75);
   overflow: hidden;
 }
 
-.music-btn {
+.serif { font-family: 'Lora', Georgia, serif; }
+.eyebrow {
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+button { font: inherit; cursor: pointer; }
+
+/* Nút nhạc */
+.music {
   position: fixed;
+  right: 18px;
   top: 16px;
-  right: 16px;
-  z-index: 90;
-  display: inline-flex;
+  z-index: 40;
+  border: 1px solid rgba(242, 195, 107, 0.55);
+  background: rgba(26, 17, 21, 0.88);
+  color: var(--text-light);
+  border-radius: 40px;
+  padding: 9px 15px;
+  backdrop-filter: blur(10px);
+  display: flex;
   align-items: center;
   gap: 9px;
-  padding: 10px 16px;
-  border-radius: 999px;
-  border: 1.5px solid #f7d67c;
-  background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
-  color: #fff8e6;
-  font-size: 13px;
-  font-weight: 700;
-  box-shadow: 0 8px 22px rgba(110, 16, 20, 0.32);
-  cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  font-size: 0.78rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
 }
-.music-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(110, 16, 20, 0.4); }
-.equalizer { display: inline-flex; align-items: flex-end; gap: 2.5px; height: 14px; }
-.equalizer i { display: block; width: 3px; height: 5px; background: #ffd970; border-radius: 2px; transition: height 0.2s; }
-.music-btn.playing .equalizer i:nth-child(1) { animation: eq 0.6s ease-in-out infinite alternate; }
-.music-btn.playing .equalizer i:nth-child(2) { animation: eq 0.45s ease-in-out 0.15s infinite alternate; }
-.music-btn.playing .equalizer i:nth-child(3) { animation: eq 0.7s ease-in-out 0.05s infinite alternate; }
-.music-btn.playing .equalizer i:nth-child(4) { animation: eq 0.5s ease-in-out 0.2s infinite alternate; }
-@keyframes eq { from { height: 4px; } to { height: 14px; } }
+.equalizer { display: flex; gap: 2px; height: 13px; align-items: center; }
+.equalizer i { width: 2px; background: var(--gold); height: 5px; animation: eq 0.8s infinite alternate; }
+.equalizer i:nth-child(2) { animation-delay: 0.2s; }
+.equalizer i:nth-child(3) { animation-delay: 0.4s; }
+.equalizer i:nth-child(4) { animation-delay: 0.1s; }
+@keyframes eq { to { height: 13px; } }
 
-/* Trang trí viền lề động 2 bên (đèn lồng + dải ruy băng vàng đỏ) */
-.side-decor {
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  width: clamp(44px, 7vw, 110px);
-  pointer-events: none;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  padding: 24px 0;
-}
-.side-decor.left { left: 0; }
-.side-decor.right { right: 0; }
-
-.hanging-lantern {
-  width: 46px;
-  transform-origin: 50% 0;
-  animation: lanternSway 3.6s ease-in-out infinite alternate;
-  filter: drop-shadow(0 8px 14px rgba(110, 16, 20, 0.25));
-}
-.side-decor.right .hanging-lantern { animation-delay: -1.8s; }
-@keyframes lanternSway {
-  from { transform: rotate(-6deg); }
-  to { transform: rotate(6deg); }
-}
-
-.floating-badge {
-  font-size: 20px;
-  color: var(--crimson);
-  opacity: 0.75;
-  animation: floatBob 4s ease-in-out infinite alternate;
-}
-@keyframes floatBob {
-  from { transform: translateY(-8px) scale(0.95); }
-  to { transform: translateY(8px) scale(1.08); }
-}
-@media (max-width: 768px) {
-  .side-decor { width: 32px; opacity: 0.72; }
-  .hanging-lantern { width: 32px; }
-}
-
-/* MÀN HÌNH 1: PHONG BÌ MỞ LỜI HẸN */
+/* Màn hình mở phong bì đầu tiên */
 #intro {
   position: fixed;
   inset: 0;
-  z-index: 80;
+  z-index: 50;
+  background: radial-gradient(ellipse at 50% 40%, #3d222b 0%, #1a1116 55%, #0f0a0d 100%);
   display: grid;
   place-items: center;
-  padding: 20px;
-  background:
-    radial-gradient(circle at 50% 35%, rgba(255, 248, 219, 0.96), rgba(242, 205, 104, 0.97));
-  transition: opacity 0.85s ease, visibility 0.85s ease;
-}
-#intro.hide {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.intro-card {
-  width: min(100%, 480px);
-  background: var(--card-surface);
-  border: 2px solid var(--gold-accent);
-  border-radius: 24px;
-  padding: clamp(26px, 5vw, 40px) clamp(20px, 4vw, 34px);
   text-align: center;
-  box-shadow: 0 24px 60px rgba(84, 24, 14, 0.25);
-  position: relative;
+  padding: 24px;
+  transition: opacity 0.9s ease, visibility 0.9s ease;
 }
-.intro-card::after {
+#intro.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+.intro-card { max-width: 560px; position: relative; z-index: 2; }
+.envelope {
+  width: 170px;
+  height: 118px;
+  margin: 28px auto 34px;
+  position: relative;
+  background: linear-gradient(145deg, #d8a458, #9c6234);
+  border-radius: 6px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
+  cursor: pointer;
+  perspective: 700px;
+  transform-style: preserve-3d;
+  animation: envelopeFloat 3.6s ease-in-out infinite;
+}
+@keyframes envelopeFloat { 50% { transform: translateY(-9px) rotate(1.5deg); } }
+.envelope:before {
   content: "";
   position: absolute;
-  inset: 7px;
-  border: 1px dashed rgba(184, 116, 20, 0.45);
-  border-radius: 18px;
-  pointer-events: none;
-}
-
-.eyebrow {
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--crimson);
-  margin-bottom: 10px;
-}
-
-.envelope-box {
-  width: 220px;
-  height: 136px;
-  margin: 18px auto 22px;
-  position: relative;
-  border-radius: 12px;
-  background: linear-gradient(145deg, #b82329, #821217);
-  box-shadow: 0 14px 30px rgba(130, 18, 23, 0.32);
-  cursor: pointer;
-  perspective: 800px;
-  transition: transform 0.35s ease;
-}
-.envelope-box:hover { transform: translateY(-4px) scale(1.02); }
-.envelope-flap {
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 76px;
-  background: linear-gradient(180deg, #d43238, #9c191f);
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  inset: 0;
+  background: linear-gradient(145deg, #f3cf8e, #d49b4b);
+  clip-path: polygon(0 0, 100% 0, 50% 64%);
   transform-origin: top;
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
   z-index: 3;
 }
-.envelope-box.opened .envelope-flap { transform: rotateX(180deg); z-index: 1; }
-.envelope-sheet {
+.envelope-letter {
   position: absolute;
-  left: 14px; right: 14px; bottom: 12px;
-  height: 102px;
-  background: #fff9e8;
-  border: 1.5px solid #e0b153;
-  border-radius: 8px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: var(--ink-primary);
+  left: 12%;
+  right: 12%;
+  bottom: 8px;
+  height: 92px;
+  background: var(--card-cream);
+  color: var(--ink-dark);
+  border-radius: 4px;
+  display: grid;
+  place-content: center;
   font-weight: 700;
-  font-size: 12px;
+  font-size: 0.7rem;
   letter-spacing: 0.12em;
-  z-index: 2;
-  transition: transform 0.75s ease 0.2s;
+  line-height: 1.7;
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
 }
-.envelope-box.opened .envelope-sheet { transform: translateY(-34px); }
-.wax-seal {
+.envelope-letter small { font-size: 0.52rem; color: var(--gold-deep); }
+.seal {
   position: absolute;
-  left: 50%; top: 54px;
+  z-index: 4;
+  left: 50%;
+  top: 52%;
   transform: translate(-50%, -50%);
-  width: 44px; height: 44px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #ffe699, #d49424);
-  border: 2px solid #fff6d6;
-  color: var(--crimson-dark);
-  font-family: 'Playfair Display', serif;
-  font-weight: 800;
-  font-size: 18px;
+  background: var(--crimson);
+  border: 2px solid var(--gold);
+  color: var(--gold);
   display: grid;
   place-items: center;
-  z-index: 4;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-  transition: opacity 0.3s;
+  font: 700 1.05rem 'Lora', serif;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
 }
-.envelope-box.opened .wax-seal { opacity: 0; }
+.envelope.opened:before { transform: rotateX(180deg); }
+.envelope.opened .envelope-letter { transform: translateY(-74px); z-index: 4; }
+.envelope.opened .seal { opacity: 0; transition: 0.25s; }
 
-.intro-title {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(28px, 6vw, 38px);
-  color: var(--ink-primary);
-  margin: 0 0 10px;
-  line-height: 1.2;
+.open-btn {
+  border: 1px solid #f7d996;
+  background: linear-gradient(120deg, #df9f38, #f7d78b);
+  color: #2b170b;
+  border-radius: 50px;
+  padding: 15px 28px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  box-shadow: 0 10px 35px rgba(223, 159, 56, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-.intro-title em {
-  color: var(--crimson);
-  font-style: italic;
-}
-.intro-desc {
-  color: var(--ink-secondary);
-  font-size: 15px;
-  margin: 0 0 22px;
-}
+.open-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 42px rgba(242, 195, 107, 0.5); }
+.hint { font-size: 0.75rem; color: var(--text-muted); margin-top: 16px; }
 
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 14px 30px;
-  border-radius: 999px;
-  border: 2px solid #ffd875;
-  background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
-  color: #fff9e6;
-  font-weight: 700;
-  font-size: 15px;
-  letter-spacing: 0.06em;
-  box-shadow: 0 10px 24px rgba(158, 27, 32, 0.34);
-  cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(158, 27, 32, 0.42); }
-.btn-primary:active { transform: translateY(0); }
-
-.hint-text {
-  margin-top: 12px;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--ink-muted);
-}
-
-/* BỐ CỤC NỘI DUNG CHÍNH */
-main {
+/* HERO SECTION */
+.hero {
   position: relative;
-  z-index: 5;
-  max-width: 820px;
-  margin: 0 auto;
-  padding: 28px 16px 80px;
-}
-
-.section-card {
-  background: var(--card-surface);
-  border: 2px solid var(--border-gold);
-  border-radius: 24px;
-  padding: clamp(24px, 5vw, 44px) clamp(18px, 4vw, 38px);
-  margin-bottom: 28px;
-  box-shadow: var(--shadow-card);
-  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 80px 20px 64px;
   overflow: hidden;
 }
-.section-card::before {
+.orbit {
+  width: min(76vw, 540px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(242, 195, 107, 0.3);
+  border-radius: 50%;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 70px rgba(242, 195, 107, 0.12), inset 0 0 60px rgba(242, 195, 107, 0.08);
+  animation: orbitSpin 26s linear infinite;
+  pointer-events: none;
+}
+.orbit:before, .orbit:after {
   content: "";
   position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 5px;
-  background: linear-gradient(90deg, var(--gold-accent), var(--crimson), var(--gold-accent));
-}
-
-.section-title {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(26px, 5vw, 38px);
-  color: var(--ink-primary);
-  margin: 6px 0 14px;
-  text-align: center;
-  line-height: 1.25;
-}
-.section-title em {
-  color: var(--crimson);
-  font-style: italic;
-}
-
-/* HERO + LOGO + THƯ MỜI CHÍNH THỨC */
-.hero-header {
-  text-align: center;
-}
-.brand-logo {
-  width: 78px;
-  height: 78px;
-  object-fit: contain;
+  border: 1px solid rgba(242, 195, 107, 0.25);
   border-radius: 50%;
-  padding: 6px;
-  background: #fff9e6;
-  border: 2px solid var(--gold-accent);
-  box-shadow: 0 6px 18px rgba(120, 56, 12, 0.18);
-  margin: 0 auto 12px;
-  display: block;
+  inset: 9%;
 }
-.hero-main-title {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(36px, 7vw, 56px);
-  font-weight: 800;
-  color: var(--crimson);
-  margin: 4px 0;
-  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9);
+.orbit:after { inset: 19%; border-style: dashed; }
+@keyframes orbitSpin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+/* 6 ảnh bay lướt mở đầu */
+.hero-reel {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
 }
-.hero-year {
-  display: inline-block;
-  padding: 5px 18px;
-  border-radius: 999px;
-  background: #f9e39c;
-  border: 1.5px solid var(--gold-accent);
-  color: var(--ink-primary);
-  font-weight: 800;
-  font-size: 16px;
-  letter-spacing: 0.2em;
-  margin-bottom: 22px;
+.hero.reel-start .hero-reel { opacity: 1; }
+.reel-card {
+  position: absolute;
+  width: clamp(115px, 18vw, 200px);
+  padding: 7px 7px 18px;
+  background: var(--card-cream);
+  border-radius: 4px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
+  opacity: 0;
+}
+.reel-card .reel-image { width: 100%; height: clamp(95px, 15vw, 160px); overflow: hidden; background: #2c1e24; }
+.reel-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.reel-card:nth-child(1) { left: 6%; top: 18%; --tilt: -8deg; }
+.reel-card:nth-child(2) { right: 6%; top: 16%; --tilt: 7deg; }
+.reel-card:nth-child(3) { left: 38%; top: 7%; --tilt: -3deg; }
+.reel-card:nth-child(4) { left: 7%; bottom: 13%; --tilt: 6deg; }
+.reel-card:nth-child(5) { right: 7%; bottom: 13%; --tilt: -7deg; }
+.reel-card:nth-child(6) { left: 39%; bottom: 7%; --tilt: 3deg; }
+
+.hero.reel-start .reel-card { animation: antsDealMemory 1.3s cubic-bezier(0.2, 0.78, 0.22, 1) both; }
+.hero.reel-start .reel-card:nth-child(1) { animation-delay: 0s; }
+.hero.reel-start .reel-card:nth-child(2) { animation-delay: 0.22s; }
+.hero.reel-start .reel-card:nth-child(3) { animation-delay: 0.44s; }
+.hero.reel-start .reel-card:nth-child(4) { animation-delay: 0.66s; }
+.hero.reel-start .reel-card:nth-child(5) { animation-delay: 0.88s; }
+.hero.reel-start .reel-card:nth-child(6) { animation-delay: 1.1s; }
+
+@keyframes antsDealMemory {
+  0% { opacity: 0; transform: translateY(70px) scale(0.75) rotate(calc(var(--tilt) * -1.5)); }
+  25%, 70% { opacity: 1; transform: translateY(0) scale(1) rotate(var(--tilt)); }
+  100% { opacity: 0; transform: translateY(-90px) scale(0.85) rotate(var(--tilt)); }
 }
 
-/* Khung Thư Mời nổi bật rõ chữ */
-.formal-letter {
-  background: linear-gradient(180deg, #fffdf5 0%, #fff3cf 100%);
-  border: 2px solid #d19326;
-  border-radius: 18px;
-  padding: clamp(20px, 4vw, 32px);
-  margin: 10px auto 26px;
-  text-align: center;
-  box-shadow: inset 0 0 0 4px rgba(255, 248, 225, 0.9), 0 10px 25px rgba(112, 48, 12, 0.1);
+.hero-inner { position: relative; z-index: 4; width: 100%; max-width: 720px; }
+.logo { font-size: 0.8rem; letter-spacing: 0.42em; color: var(--gold); font-weight: 700; margin-bottom: 12px; }
+.hero h1 {
+  font: 700 clamp(3rem, 9vw, 6.2rem)/0.98 'Lora', serif;
+  margin: 14px 0 18px;
+  color: var(--text-light);
+  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.55);
 }
-.formal-letter-badge {
-  display: inline-block;
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: 0.2em;
-  color: var(--crimson);
-  background: rgba(158, 27, 32, 0.08);
-  padding: 5px 14px;
-  border-radius: 999px;
-  margin-bottom: 12px;
-}
-.formal-letter blockquote {
-  margin: 0;
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(18px, 3.4vw, 23px);
-  font-weight: 600;
-  line-height: 1.75;
-  color: var(--ink-primary);
-}
-.formal-letter-sign {
-  margin-top: 14px;
-  font-family: 'Dancing Script', cursive;
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--crimson);
-}
+.hero h1 span { display: block; color: var(--gold); font-style: italic; font-size: 0.65em; margin-top: 10px; }
 
-/* HÀNH ĐỘNG TƯƠNG TÁC TRƯỚC CÀO THẺ: THẮP SÁNG 3 NGỌN LỬA KÝ ỨC */
-.ritual-box {
-  background: var(--card-surface-warm);
-  border: 1.5px solid #dfa43b;
-  border-radius: 18px;
-  padding: 22px 18px;
-  margin-top: 18px;
-  text-align: center;
-}
-.ritual-title {
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--ink-primary);
-  margin: 0 0 6px;
-}
-.ritual-sub {
-  font-size: 14px;
-  color: var(--ink-secondary);
-  margin: 0 0 16px;
-}
-.lantern-ritual-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  max-width: 520px;
-  margin: 0 auto 14px;
-}
-.ritual-node {
-  background: #fffdf7;
-  border: 2px solid #d8a54a;
+/* TƯƠNG TÁC TRƯỚC KHÚC CÀO THẺ: THẮP SÁNG 3 ĐỐM LỬA KỶ NIỆM */
+.pre-scratch-box {
+  max-width: 480px;
+  margin: 22px auto 0;
+  padding: 20px 18px;
   border-radius: 16px;
-  padding: 14px 8px;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  background: rgba(255, 249, 238, 0.07);
+  border: 1px solid rgba(242, 195, 107, 0.35);
+  backdrop-filter: blur(8px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.pre-scratch-box.done {
+  opacity: 0;
+  transform: scale(0.95);
+  pointer-events: none;
+  display: none;
+}
+.pre-scratch-title {
+  font: italic 1.05rem/1.6 'Lora', serif;
+  color: var(--gold);
+  margin: 0 0 14px;
+}
+.spark-row {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 14px 0;
+}
+.spark-node {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(242, 195, 107, 0.6);
+  background: rgba(255, 249, 238, 0.08);
+  color: var(--gold);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  color: var(--ink-secondary);
-}
-.ritual-node:hover {
-  transform: translateY(-3px);
-  border-color: var(--crimson);
-}
-.ritual-icon {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: #f3dfb0;
-  display: grid;
-  place-items: center;
-  font-size: 22px;
-  transition: all 0.35s ease;
-}
-.ritual-node span {
-  font-size: 12.5px;
+  justify-content: center;
+  gap: 3px;
+  font-size: 0.68rem;
   font-weight: 700;
-  line-height: 1.35;
+  transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: pulseOrb 2.2s ease-in-out infinite;
 }
-.ritual-node.lit {
-  background: linear-gradient(145deg, #9e1b20, #6e1014);
-  border-color: #ffd369;
-  color: #fff9e6;
-  box-shadow: 0 10px 24px rgba(158, 27, 32, 0.32);
-  transform: translateY(-2px);
+.spark-node:nth-child(2) { animation-delay: 0.35s; }
+.spark-node:nth-child(3) { animation-delay: 0.7s; }
+@keyframes pulseOrb {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(242, 195, 107, 0.25); }
+  50% { transform: scale(1.06); box-shadow: 0 0 18px 4px rgba(242, 195, 107, 0.35); }
 }
-.ritual-node.lit .ritual-icon {
-  background: radial-gradient(circle, #fff3b8, #f5b935);
-  box-shadow: 0 0 18px #ffcf54;
-  transform: scale(1.1);
+.spark-node.lit {
+  background: linear-gradient(135deg, #e5a63b, #ffe49c);
+  color: #2b170b;
+  border-color: #fff;
+  transform: scale(1.08);
+  animation: none;
+  box-shadow: 0 0 25px rgba(242, 195, 107, 0.75);
 }
-.ritual-progress {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--crimson);
+.spark-status {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin: 8px 0 0;
 }
 
-/* THẺ CÀO BẬT MÍ CHỦ ĐỀ (MỞ KHÓA SAU KHI THẮP SÁNG) */
-.scratch-wrapper {
-  margin-top: 20px;
-  padding-top: 20px;
-  border-top: 1px dashed rgba(168, 108, 22, 0.45);
-  opacity: 0.45;
-  pointer-events: none;
-  filter: grayscale(0.4);
-  transition: all 0.55s ease;
+/* THẺ CÀO BẬT MÍ */
+.scratch-intro {
+  max-width: 440px;
+  margin: 22px auto 0;
+  display: none;
+  animation: fadeUpIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
-.scratch-wrapper.unlocked {
-  opacity: 1;
-  pointer-events: auto;
-  filter: none;
+.scratch-intro.active { display: block; }
+@keyframes fadeUpIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.scratch-lead {
+  margin: 0 auto 12px;
+  color: var(--gold);
+  font: italic 1.05rem 'Lora', serif;
 }
 .scratch-card {
   position: relative;
-  width: min(360px, 88vw);
-  height: 124px;
-  margin: 12px auto;
-  border-radius: 16px;
-  border: 2.5px solid var(--crimson);
+  width: min(350px, 84vw);
+  height: 118px;
+  margin: 0 auto;
+  border: 2px solid var(--gold);
+  border-radius: 14px;
   overflow: hidden;
-  background: linear-gradient(135deg, #fff9e6, #fde59d);
-  box-shadow: 0 12px 30px rgba(122, 42, 14, 0.2);
+  background: var(--card-cream);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
 }
 .scratch-reveal {
   position: absolute;
@@ -551,597 +396,1418 @@ main {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 6px;
   padding: 12px;
+  background: radial-gradient(circle at 50% 0%, #fff4d6, #f5dfb3);
+}
+.scratch-reveal small { font-size: 0.65rem; letter-spacing: 0.22em; color: var(--crimson); font-weight: 800; }
+.scratch-reveal strong { font: 700 clamp(1.25rem, 4.8vw, 1.75rem) 'Lora', serif; color: var(--ink-dark); }
+#scratchCanvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+.scratch-instruction { font-size: 0.72rem; letter-spacing: 0.14em; color: var(--gold); margin-top: 12px; font-weight: 700; }
+
+/* LỜI MỜI SAU KHI CÀO XONG */
+.hero-message {
+  max-width: 620px;
+  margin: 24px auto 0;
+  padding: 24px 22px;
+  border-radius: 18px;
+  background: var(--card-cream);
+  color: var(--ink-dark);
+  border: 2px solid var(--gold);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65);
+  display: none;
+  animation: fadeUpIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.hero-message.show { display: block; }
+.hero-message p {
+  color: var(--ink-dark);
+  font: 600 clamp(1.02rem, 2.2vw, 1.18rem)/1.8 'Lora', serif;
+  margin: 0 0 18px;
+}
+
+.scroll {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* CÁC SECTION NỘI DUNG */
+section { padding: 84px 20px; }
+.wrap { width: min(760px, 100%); margin: 0 auto; }
+.center { text-align: center; }
+.section-title {
+  font: 700 clamp(2.1rem, 5.5vw, 3.6rem)/1.12 'Lora', serif;
+  margin: 14px 0 18px;
+  color: var(--text-light);
+}
+.section-title em { color: var(--gold); font-style: italic; }
+.lead { color: var(--text-muted); line-height: 1.85; max-width: 620px; margin: 0 auto; font-size: 1rem; }
+
+/* THƯ MỜI CHÍNH THỨC (TƯƠNG PHẢN CAO, CHỮ ĐẬM RÕ NÉT) */
+.invitation-letter-card {
+  max-width: 680px;
+  margin: 44px auto 0;
+  padding: clamp(26px, 5vw, 48px);
+  background: var(--card-cream);
+  color: var(--ink-dark);
+  border: 2px solid #d49d42;
+  outline: 6px solid rgba(255, 249, 238, 0.12);
+  border-radius: 18px;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+  position: relative;
   text-align: center;
 }
-.scratch-reveal small {
-  font-size: 11px;
+.invitation-letter-card .letter-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--crimson);
+  color: #fff6e0;
+  font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.2em;
+  margin-bottom: 16px;
+}
+.invitation-letter-card h3 {
+  font: 700 clamp(1.6rem, 4vw, 2.3rem)/1.25 'Lora', serif;
   color: var(--crimson);
-  margin-bottom: 4px;
+  margin: 0 0 18px;
 }
-.scratch-reveal strong {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(20px, 4.5vw, 26px);
-  color: var(--ink-primary);
-}
-#scratchCanvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  touch-action: none;
-  cursor: crosshair;
-}
-.scratch-hint {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--ink-secondary);
-}
-.hero-unlocked-note {
-  margin-top: 16px;
-  padding: 16px;
-  border-radius: 14px;
-  background: #fffdf5;
-  border: 1.5px solid #e0a93b;
-  color: var(--ink-primary);
-  font-weight: 600;
-  display: none;
-}
-.hero-unlocked-note.show {
-  display: block;
-  animation: fadeUp 0.5s ease forwards;
-}
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* TIMELINE & CÂU CHUYỆN */
-.timeline-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-  margin-top: 22px;
-}
-.moment-box {
-  background: var(--card-surface-warm);
-  border: 1.5px solid #dfaa44;
-  border-radius: 16px;
+.invitation-quote {
   padding: 20px 18px;
+  margin: 18px 0 22px;
+  background: var(--card-warm);
+  border-left: 4px solid var(--crimson);
+  border-right: 4px solid var(--crimson);
+  border-radius: 10px;
+  font: 600 clamp(1.08rem, 2.4vw, 1.3rem)/1.85 'Lora', serif;
+  color: var(--ink-dark);
 }
-.moment-box b {
-  display: inline-block;
-  font-size: 11px;
-  letter-spacing: 0.16em;
+.invitation-letter-card p {
+  font-size: 1rem;
+  line-height: 1.85;
+  color: var(--ink-body);
+  margin: 0 0 14px;
+}
+.letter-sign {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px dashed #cfa35c;
+  font: italic 700 1.15rem 'Lora', serif;
   color: var(--crimson);
-  margin-bottom: 6px;
-}
-.moment-box h4 {
-  margin: 0 0 8px;
-  font-family: 'Playfair Display', serif;
-  font-size: 20px;
-  color: var(--ink-primary);
-}
-.moment-box p {
-  margin: 0;
-  font-size: 14.5px;
-  color: var(--ink-secondary);
 }
 
-/* BỘ SƯU TẬP KỶ NIỆM LẬT ẢNH */
+/* 3 CỘT TIMELINE */
+.timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 46px; }
+.moment {
+  padding: 24px 20px;
+  background: var(--card-cream);
+  color: var(--ink-dark);
+  border-top: 4px solid var(--gold-deep);
+  border-radius: 14px;
+  text-align: left;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+.moment b { color: var(--crimson); font-size: 0.72rem; letter-spacing: 0.16em; }
+.moment h3 { font: 700 1.3rem 'Lora', serif; margin: 12px 0 8px; color: var(--ink-dark); }
+.moment p { font-size: 0.9rem; line-height: 1.65; color: var(--ink-body); margin: 0; }
+
+/* GALLERY 6 ẢNH LẬT KỶ NIỆM */
+.memory-flip-hint {
+  margin: 22px auto 28px;
+  color: var(--gold);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
 .photo-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 16px;
-  margin-top: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
 }
-.memory-card {
-  height: 230px;
-  perspective: 1000px;
+.photo.memory-flip-card {
+  position: relative;
+  height: clamp(220px, 27vw, 300px);
+  perspective: 1200px;
   cursor: pointer;
 }
-.memory-inner {
+.memory-flip-inner {
   position: relative;
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.75s cubic-bezier(0.2, 0.72, 0.18, 1);
 }
-.memory-card.flipped .memory-inner { transform: rotateY(180deg); }
+.memory-flip-card.is-flipped .memory-flip-inner { transform: rotateY(180deg); }
 .memory-face {
   position: absolute;
   inset: 0;
   backface-visibility: hidden;
-  border-radius: 16px;
+  -webkit-backface-visibility: hidden;
+  border-radius: 12px;
   overflow: hidden;
-  border: 2px solid #d6982c;
-  box-shadow: 0 8px 20px rgba(74, 28, 10, 0.14);
+  border: 2px solid #f0d399;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
 }
-.memory-front img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.memory-front-tag {
+.memory-front { padding: 8px; background: var(--card-cream); }
+.memory-front .photo-frame { width: 100%; height: 100%; overflow: hidden; border-radius: 6px; background: #2d1f26; }
+.memory-front .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease; }
+.memory-flip-card:hover .memory-front .photo-frame img { transform: scale(1.05); }
+.memory-front-mark {
   position: absolute;
-  bottom: 10px;
+  bottom: 14px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(59, 19, 20, 0.88);
-  color: #ffe8a3;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 5px 12px;
+  padding: 6px 12px;
   border-radius: 999px;
+  background: rgba(29, 20, 25, 0.88);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   white-space: nowrap;
 }
 .memory-back {
   transform: rotateY(180deg);
-  background: linear-gradient(155deg, #fffaf0, #fce49c);
-  color: var(--ink-primary);
-  padding: 20px 16px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
+  padding: 18px;
+  background: linear-gradient(145deg, #fff9ee, #f4dfb7);
+  color: var(--ink-dark);
 }
-.memory-back p {
-  font-size: 14.5px;
-  font-weight: 600;
-  margin: 8px 0 10px;
-  color: var(--ink-primary);
-}
+.memory-back-star { color: var(--crimson); font-size: 1.2rem; margin-bottom: 10px; }
+.memory-back p { font: italic 600 0.98rem/1.6 'Lora', serif; color: var(--ink-dark); margin: 0; }
 .memory-back small {
-  font-size: 11px;
+  position: absolute;
+  bottom: 12px;
+  font-size: 0.58rem;
   font-weight: 800;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   color: var(--crimson);
 }
 
-/* ĐẾM NGƯỢC & THÔNG TIN SỰ KIỆN */
-.countdown-row {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  max-width: 480px;
-  margin: 18px auto;
-}
-.count-cell {
-  background: linear-gradient(160deg, var(--crimson), var(--crimson-dark));
-  color: #fff9e6;
-  border: 2px solid #f7cf6b;
-  border-radius: 14px;
-  padding: 12px 6px;
-  text-align: center;
-  box-shadow: 0 8px 18px rgba(110, 16, 20, 0.22);
-}
-.count-cell strong {
-  display: block;
-  font-size: clamp(22px, 5vw, 32px);
-  font-weight: 800;
-  line-height: 1.1;
-  color: #ffe082;
-}
-.count-cell span {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-}
+.memory-progress { max-width: 520px; margin: 36px auto 0; color: var(--text-muted); }
+.memory-progress-top { display: flex; justify-content: space-between; font-size: 0.72rem; letter-spacing: 0.14em; font-weight: 700; }
+.memory-progress-top strong { color: var(--gold); }
+.memory-progress-track { height: 4px; background: rgba(255, 255, 255, 0.18); border-radius: 99px; margin-top: 10px; overflow: hidden; }
+.memory-progress-track span { display: block; width: 0; height: 100%; background: linear-gradient(90deg, #df9f38, #ffe299); transition: width 0.6s ease; }
 
-.event-info-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 14px;
-  margin: 18px 0;
+.memory-ending {
+  max-width: 640px;
+  margin: 0 auto;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: all 0.8s ease;
 }
-.event-pill {
-  background: var(--card-surface-warm);
-  border: 1.5px solid #d99b32;
-  border-radius: 14px;
-  padding: 16px;
-  text-align: center;
+.memory-ending.show {
+  max-height: 420px;
+  opacity: 1;
+  margin-top: 40px;
+  padding: 26px 20px;
+  background: var(--card-cream);
+  color: var(--ink-dark);
+  border-radius: 16px;
+  border: 2px solid var(--gold);
 }
-.event-pill span {
-  display: block;
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--crimson);
-  margin-bottom: 4px;
+.memory-ending h3 { font: 700 1.8rem/1.25 'Lora', serif; color: var(--crimson); margin: 8px 0 12px; }
+.memory-ending p { font: italic 1.05rem/1.75 'Lora', serif; color: var(--ink-body); margin: 0 0 12px; }
+.memory-ending strong { color: var(--crimson); font-size: 0.88rem; }
+
+/* ĐẾM NGƯỢC & LỊCH */
+.calendar-shell {
+  max-width: 600px;
+  margin: 40px auto 0;
+  padding: clamp(22px, 4vw, 34px);
+  background: var(--card-cream);
+  color: var(--ink-dark);
+  border: 2px solid #d49d42;
+  border-radius: 20px;
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.5);
 }
-.event-pill strong {
-  font-size: 17px;
-  color: var(--ink-primary);
-}
-.action-links {
+.calendar-top {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 16px;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 1.5px solid #e2c589;
+  padding-bottom: 14px;
+  margin-bottom: 20px;
 }
-.btn-outline {
+.calendar-month { font: 700 clamp(1.8rem, 5vw, 2.7rem)/1 'Lora', serif; color: var(--crimson); }
+.calendar-year { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.18em; color: var(--gold-deep); text-align: right; }
+
+.countdown-stage { padding: 14px 6px; }
+.countdown-kicker { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.25em; color: var(--crimson); margin-bottom: 12px; }
+.countdown-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.countdown-unit {
+  padding: 14px 6px;
+  background: var(--card-warm);
+  border: 1.5px solid #dcb468;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.countdown-unit strong { font: 700 clamp(1.8rem, 5.5vw, 3rem)/1 'Lora', serif; color: var(--ink-dark); }
+.countdown-unit span { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.16em; color: var(--crimson); }
+.countdown-date { margin-top: 14px; font: 700 1.1rem 'Lora', serif; letter-spacing: 0.18em; color: var(--gold-deep); }
+
+.mini-calendar {
+  max-width: 400px;
+  margin: 22px auto 0;
+  padding: 14px;
+  background: #fffdf7;
+  border: 1.5px solid #e2c589;
+  border-radius: 14px;
+}
+.mini-weekdays, .mini-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; text-align: center; }
+.mini-weekdays { color: var(--crimson); font-size: 0.72rem; font-weight: 800; margin-bottom: 8px; }
+.mini-days span { display: grid; place-items: center; min-height: 34px; border-radius: 50%; font-size: 0.84rem; color: var(--ink-body); font-weight: 600; }
+.mini-days .day-26 { background: var(--crimson); color: #fff8e7; font-weight: 800; box-shadow: 0 0 0 4px rgba(143, 29, 34, 0.2); }
+
+.gold-action {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 11px 20px;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 13px 22px;
   border-radius: 999px;
-  border: 2px solid var(--crimson);
-  background: #fffdf6;
-  color: var(--crimson);
-  font-weight: 700;
-  font-size: 13.5px;
   text-decoration: none;
-  transition: all 0.2s ease;
-}
-.btn-outline:hover {
-  background: var(--crimson);
-  color: #fff9e6;
-}
-
-/* VẾ SAU TỪ INDEX.HTML: FORM XÁC NHẬN (RSVP) + THANH TOÁN + DRESSCODE + THANK YOU */
-.ants-rsvp {
-  text-align: left;
-  max-width: 620px;
-  margin: 0 auto;
-}
-.rsvp-intro {
-  text-align: center;
-  margin-bottom: 18px;
-}
-.rsvp-intro span {
-  font-size: 12px;
+  background: linear-gradient(120deg, #df9f38, #f7d78b);
+  border: 1px solid #b87a1e;
+  color: #2b170b;
   font-weight: 800;
-  letter-spacing: 0.18em;
-  color: var(--crimson);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
 }
-.rsvp-intro h4 {
-  font-family: 'Playfair Display', serif;
-  font-size: 26px;
-  margin: 6px 0;
-  color: var(--ink-primary);
-}
-.rsvp-intro p {
-  margin: 0 0 6px;
-  color: var(--ink-secondary);
-  font-size: 14.5px;
-}
-.rsvp-intro small b, .rsvp-question b { color: var(--crimson); }
-
-.rsvp-draft {
+.calendar-foot {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  background: #fff5d6;
-  border: 1.5px solid #d99f38;
-  border-radius: 14px;
-  padding: 12px 16px;
-  margin-bottom: 18px;
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1.5px solid #e2c589;
+  font-size: 0.8rem;
+  color: var(--ink-body);
 }
-.rsvp-draft strong { font-size: 13.5px; color: var(--ink-primary); display: block; }
-.rsvp-draft p { margin: 3px 0 0; font-size: 12.5px; color: var(--ink-secondary); }
-#rsvpClearDraft {
-  padding: 7px 12px;
-  border-radius: 8px;
-  border: 1px solid var(--crimson);
-  background: #fff;
-  color: var(--crimson);
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-  cursor: pointer;
-}
+.calendar-foot strong { color: var(--crimson); }
+.calendar-hint { font: italic 1.1rem 'Lora', serif; color: var(--gold); margin-top: 20px; }
 
-.rsvp-question {
-  border: 1.5px solid #e0b25c;
-  border-radius: 16px;
-  padding: 16px 18px;
-  margin: 0 0 16px;
-  background: #fffdf7;
+/* ĐỊA ĐIỂM & THỜI GIAN */
+.event-panel {
+  max-width: 640px;
+  margin: 38px auto 0;
+  padding: clamp(26px, 5vw, 44px);
+  background: var(--card-cream);
+  color: var(--ink-dark);
+  border: 2px solid #d49d42;
+  border-radius: 20px;
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.5);
+  text-align: center;
 }
-.rsvp-question label, .rsvp-question legend {
-  font-weight: 800;
-  font-size: 15px;
-  color: var(--ink-primary);
-  padding: 0 6px;
+.event-panel .eyebrow { color: var(--crimson); }
+.event-panel h3 { font: 700 clamp(1.9rem, 5vw, 3rem) 'Lora', serif; color: var(--ink-dark); margin: 14px 0; }
+.event-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 26px 0; }
+.event-item {
+  padding: 16px;
+  background: var(--card-warm);
+  border-radius: 12px;
+  border: 1px solid #dfb66b;
 }
-.rsvp-question input[type="text"],
-.rsvp-question input:not([type]) {
-  width: 100%;
-  margin-top: 10px;
-  padding: 12px 14px;
-  border-radius: 10px;
-  border: 1.5px solid #cfa04c;
-  background: #fff;
-  color: var(--ink-primary);
-  font-size: 15px;
-  font-family: inherit;
-}
-.rsvp-question input:focus {
-  outline: none;
-  border-color: var(--crimson);
-  box-shadow: 0 0 0 3px rgba(158, 27, 32, 0.14);
-}
+.event-item span { display: block; color: var(--crimson); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 6px; }
+.event-item strong { font: 700 1.25rem 'Lora', serif; color: var(--ink-dark); }
+.event-note { color: var(--ink-body); line-height: 1.8; }
 
-.rsvp-options {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 10px;
-  margin-top: 8px;
-}
-.rsvp-options label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  border: 1.5px solid #dfb466;
-  background: #fff9e8;
-  cursor: pointer;
-  font-weight: 600;
-  font-size: 14.5px;
-  color: var(--ink-primary);
-  transition: all 0.2s;
-}
-.rsvp-options label:has(input:checked) {
-  border-color: var(--crimson);
-  background: #fce8e6;
-  color: var(--crimson-dark);
-  font-weight: 700;
-}
-.rsvp-options input[type="radio"] {
-  accent-color: var(--crimson);
-  width: 17px;
-  height: 17px;
-}
+/* ===== RSVP + LOI CHUC: CSS nguyen ban tu index1 (form chuyen khoan + minh chung) ===== */
+#rsvp.ants-rsvp{max-width:600px;margin:20px auto 0;padding:clamp(12px,3.5vw,24px);background:#fff5e4;color:#591b1c;border:1px solid #e8bc75;border-radius:18px;box-shadow:0 12px 32px #470c2138;font-family:Arial,sans-serif;text-align:left;line-height:1.5}
+#rsvp .rsvp-intro{padding:19px 16px;background:linear-gradient(135deg,#71121e,#ae2428);color:#ffe6b6;border-radius:12px;text-align:left;margin-bottom:18px}
+#rsvp .rsvp-intro>span{font-size:10px;letter-spacing:.17em;font-weight:700}#rsvp .rsvp-intro h4{font-family:Georgia,serif;font-size:clamp(21px,5vw,28px);margin:8px 0;color:#ffebc5;line-height:1.25}#rsvp p{font:inherit;margin:8px 0;font-size:13px;line-height:1.55}#rsvp .rsvp-intro small{font-size:11px;color:#ffe3b1}
+#rsvp .rsvp-question{min-width:0;margin:0 0 15px;padding:14px;border:1px solid #e9cfa6;background:#fffaf1;border-radius:11px}#rsvp .rsvp-question>label,#rsvp legend{font-weight:700;font-size:14px;color:#7d1821}#rsvp legend{padding:0 5px}#rsvp b{color:#b42c28}#rsvp .rsvp-intro b{color:#ffe5ae}
+#rsvp input:not([type=radio]):not([type=file]){width:100%;min-width:0;background:#fff;color:#521921;border:1px solid #d9bc93;border-radius:8px;padding:12px;margin:8px 0 0;font:inherit;font-size:14px}#rsvp input:focus-visible,#rsvp button:focus-visible{outline:2px solid #b9792b;outline-offset:3px}
+#rsvp .rsvp-options{display:grid;gap:8px;margin-top:3px}#rsvp .rsvp-options label{display:flex;align-items:center;gap:10px;border:1px solid #e7ceb0;border-radius:9px;padding:10px 11px;cursor:pointer;font-size:14px;background:#fff}#rsvp .rsvp-options label:has(input:checked){background:#fff0dc;border-color:#a51e2b;color:#8c1723;font-weight:700}#rsvp .rsvp-options input{appearance:auto;position:static;opacity:1;flex:0 0 17px;width:17px;height:17px;accent-color:#a61925;margin:0}
+#rsvp .rsvp-payment{border-color:#d4a65c;background:#fff1d8}#rsvp .rsvp-pay-title{text-align:center;color:#8b1722;font-size:16px;font-weight:800;letter-spacing:.04em;margin:5px 0}#rsvp .rsvp-payment>p{text-align:center}#rsvp .rsvp-qr{margin:16px auto;max-width:230px;background:#fff;padding:12px;border:1px solid #e2c597;border-radius:12px;text-align:center}#rsvp .rsvp-qr img{display:block;width:100%;height:auto;object-fit:contain;border-radius:0}#rsvp .rsvp-qr figcaption{font-size:12px;color:#79502e;margin-top:8px}#rsvp .rsvp-proof-label{margin-top:18px}#rsvp .rsvp-upload{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:17px 8px;margin-top:8px;border:1.5px dashed #c99a53;border-radius:11px;background:#fffaf1;color:#971d27;cursor:pointer;text-align:center}#rsvp .rsvp-upload:focus-within{outline:2px solid #ad782e}#rsvp .rsvp-upload input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}#rsvp .rsvp-upload-icon{font-size:25px;line-height:1}#rsvp .rsvp-upload small,#rsvp .rsvp-privacy{font-size:11px;color:#785837}#rsvp .rsvp-preview{display:flex;gap:12px;align-items:center;margin-top:10px;background:#fff;padding:10px;border-radius:9px}#rsvp .rsvp-preview img{width:70px;height:90px;object-fit:contain}#rsvp .rsvp-preview div{min-width:0;overflow-wrap:anywhere;font-size:12px}#rsvp .rsvp-remove{display:block;border:0;color:#8b1722;background:none;padding:6px 0;font:inherit;text-decoration:underline}#rsvp .rsvp-absent{margin:0 0 14px;background:#f4e5cc;padding:12px;border-radius:9px;font-size:13px}#rsvp .rsvp-submit{width:100%;margin:4px 0 0;background:linear-gradient(130deg,#a31c28,#7c1020);border:1px solid #d5a452;border-radius:10px;color:#fff3dd;padding:13px;font-weight:bold}#rsvp .rsvp-submit:disabled{opacity:.65;cursor:wait}#rsvpStatus{overflow-wrap:anywhere;text-align:center;color:#8c1522;min-height:1em}#rsvpStatus[data-state=success]{color:#226a42}
+#rsvp .rsvp-pay-summary{text-align:center;padding:16px 12px 18px;border:1px solid #e5c18a;border-radius:12px;background:linear-gradient(160deg,#fff9ef,#ffe6b8);margin:0 0 14px}
+#rsvp .rsvp-pay-summary .rsvp-pay-title{font-size:12px;letter-spacing:.09em;margin:0 0 6px}
+#rsvp .rsvp-fee-value{display:block;color:#941b27;font-size:clamp(26px,6vw,36px);font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
+#rsvp .rsvp-fee-unit{display:block;font-size:12px;color:#79502e;margin-top:4px}
+#rsvp .rsvp-transfer{padding:13px;border-radius:10px;background:#fffaf1;border:1px solid #e5c18a;margin-bottom:12px}
+#rsvp .rsvp-transfer-label{font-size:12px;color:#79502e;display:block;margin-bottom:7px;font-weight:700}
+#rsvp .rsvp-transfer-row{display:flex;align-items:center;gap:9px;justify-content:space-between}
+#rsvp .rsvp-transfer-row strong{font-size:14px;color:#8b1722;overflow-wrap:anywhere;min-width:0;user-select:all}
+#rsvp #rsvpCopyTransfer{flex-shrink:0;padding:8px 11px;border:1px solid #d2a35f;border-radius:7px;background:#971d27;color:#fff3dd;font:700 12px Arial,sans-serif;cursor:pointer;white-space:nowrap}
+#rsvp #rsvpCopyTransfer:disabled{opacity:.45;cursor:default}
+#rsvp .rsvp-transfer small,#rsvp .rsvp-copy-status{display:block;font-size:11px;line-height:1.5;color:#785837;margin-top:8px}
+#rsvp .rsvp-copy-status:empty{display:none}#rsvp .rsvp-copy-status{color:#226a42}
+#rsvp .rsvp-bank .rsvp-bank-meta{display:grid;gap:5px;margin-bottom:13px;font:13px/1.5 Arial,sans-serif;color:#653020}
+#rsvp .rsvp-bank .rsvp-bank-meta div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+#rsvp .rsvp-bank .rsvp-bank-meta strong{text-align:right;color:#8b1722;font-weight:700;overflow-wrap:anywhere}
+#rsvp .rsvp-bank .rsvp-bank-number{font-size:clamp(16px,4.6vw,21px);font-variant-numeric:tabular-nums;letter-spacing:.035em}
+#rsvp #rsvpCopyAccount{flex-shrink:0;padding:8px 11px;border:1px solid #d2a35f;border-radius:7px;background:#971d27;color:#fff3dd;font:700 12px Arial,sans-serif;cursor:pointer;white-space:nowrap}
+#rsvp #rsvpFeeNotice{background:#fff7e6;color:#8b1722;border-radius:8px;padding:10px;text-align:center}
+#rsvp .rsvp-pay-summary{text-align:left;padding:17px 15px;background:linear-gradient(145deg,#fffaf0,#ffe5b9)}
+#rsvp .rsvp-pay-summary .rsvp-pay-title{text-align:left;font:700 16px/1.45 Arial,"Segoe UI",Tahoma,sans-serif;letter-spacing:normal;margin:0 0 10px;font-synthesis:none;text-transform:none}
+#rsvp .rsvp-payment-description{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.75;margin:0;color:#653020}
+#rsvp .rsvp-payment-description strong{font-weight:700;color:inherit}
+#rsvp .rsvp-draft{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fffaf1;border:1px solid #e4c691;border-radius:10px;padding:12px;margin:0 0 15px}
+#rsvp .rsvp-draft strong{font-size:13px;color:#78502b}
+#rsvp .rsvp-draft p{font-size:12px;margin:4px 0 0;color:#785837}
+#rsvp #rsvpClearDraft{flex:0 0 auto;max-width:110px;white-space:normal;background:none;border:1px solid #d5ad78;border-radius:8px;color:#8b1722;font:700 12px Arial,sans-serif;padding:8px;cursor:pointer}
+#rsvp,#rsvpPayment{scroll-margin-top:18px}
+@media(max-width:400px){#rsvp .rsvp-draft{align-items:flex-start;flex-direction:column;gap:7px}}
 
-.rsvp-payment {
-  background: #fff8e3;
-  border-color: #c98620;
-}
-.rsvp-pay-summary {
-  background: #fffdf6;
-  border: 1px solid #e2b562;
-  border-radius: 12px;
-  padding: 14px;
-  margin-bottom: 14px;
-}
-.rsvp-pay-title {
-  text-align: center;
-  font-weight: 800;
-  font-size: 14px;
-  letter-spacing: 0.1em;
-  color: var(--crimson);
-  margin-bottom: 6px;
-}
-.rsvp-payment-description {
-  margin: 0;
-  font-size: 14px;
-  color: var(--ink-primary);
-  white-space: pre-line;
-}
-.rsvp-transfer {
-  background: #fffdf8;
-  border: 1.5px solid #e2b86b;
-  border-radius: 12px;
-  padding: 14px;
-  margin-bottom: 14px;
-}
-.rsvp-transfer-label {
-  display: block;
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--ink-muted);
-  margin-bottom: 6px;
-}
-.rsvp-bank-meta {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-.rsvp-bank-meta span { font-size: 12px; color: var(--ink-secondary); display: block; }
-.rsvp-bank-meta strong { font-size: 15px; color: var(--ink-primary); }
-.rsvp-transfer-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  background: #fff3d1;
-  border: 1px dashed #c88a28;
-  border-radius: 10px;
-  padding: 10px 12px;
-  margin-bottom: 6px;
-}
-.rsvp-transfer-row strong {
-  font-size: 15px;
-  color: var(--crimson-dark);
-  word-break: break-all;
-}
-.rsvp-transfer-row button {
-  padding: 6px 12px;
-  border-radius: 8px;
-  border: 1px solid var(--crimson);
-  background: var(--crimson);
-  color: #fff;
-  font-size: 12.5px;
-  font-weight: 700;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.rsvp-copy-status {
-  display: block;
-  font-size: 12px;
-  font-weight: 700;
-  color: #1b6e32;
-  min-height: 16px;
-}
-.rsvp-qr {
-  margin: 14px auto;
-  text-align: center;
-}
-.rsvp-qr img {
-  max-width: 220px;
-  width: 100%;
-  border-radius: 12px;
-  border: 2px solid #d4962a;
-  background: #fff;
-  padding: 6px;
-}
-.rsvp-qr figcaption {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--ink-secondary);
-  margin-top: 6px;
-}
-.rsvp-upload {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  padding: 18px;
-  margin-top: 8px;
-  border: 2px dashed var(--crimson);
-  border-radius: 14px;
-  background: #fffdf7;
-  cursor: pointer;
-  text-align: center;
-}
-.rsvp-upload input[type="file"] { display: none; }
-.rsvp-upload-icon {
-  width: 34px; height: 34px;
-  border-radius: 50%;
-  background: #fce4e2;
-  color: var(--crimson);
-  display: grid;
-  place-items: center;
-  font-weight: 800;
-}
-.rsvp-preview {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 12px;
-  padding: 10px;
-  border-radius: 12px;
-  background: #fff;
-  border: 1px solid #d9a74e;
-}
-.rsvp-preview img {
-  width: 64px; height: 64px;
-  object-fit: cover;
-  border-radius: 8px;
-}
-.rsvp-remove {
-  margin-top: 4px;
-  padding: 5px 10px;
-  border-radius: 6px;
-  border: 1px solid var(--crimson);
-  background: #fff;
-  color: var(--crimson);
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.rsvp-privacy {
-  font-size: 12px;
-  color: var(--ink-muted);
-  margin: 10px 0 0;
-}
-.rsvp-absent {
-  padding: 14px;
-  border-radius: 12px;
-  background: #fff3d4;
-  border: 1px solid #d99f38;
-  color: var(--ink-primary);
-  font-weight: 600;
-  margin-bottom: 14px;
-  text-align: center;
-}
-.rsvp-submit {
-  width: 100%;
-  padding: 15px;
-  border-radius: 999px;
-  border: 2px solid #ffd875;
-  background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
-  color: #fff9e6;
-  font-size: 16px;
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: 0 10px 24px rgba(158, 27, 32, 0.3);
-}
-#rsvpStatus {
-  margin-top: 12px;
-  text-align: center;
-  font-weight: 700;
-  font-size: 14.5px;
-  color: var(--crimson);
-}
-#rsvpStatus[data-state="success"] { color: #166534; }
+/* ===== LOI CHUC + CAM ON (bo cuc lay tu index1, chinh theo tong thiep) ===== */
+.ants-wish-sec{padding:56px 14px 10px}
+.ants-wish-sec .wishes{max-height:300px;overflow:auto;background:#fffaf4;color:#68151a;border-radius:12px;padding:12px;text-align:left;margin:20px auto 0;max-width:600px}
+.ants-wish-sec .wishes p{margin:0 0 8px;font-size:.86rem;line-height:1.6}
+#wish{max-width:600px;margin:18px auto 0;text-align:left}
+#wish label{display:block;font-size:.84rem;font-weight:700;color:var(--text-muted);margin:14px 0 4px}
+#wish input:not([type=radio]),#wish textarea{width:100%;padding:11px 12px;border:1px solid rgba(242,195,107,.45);border-radius:10px;background:rgba(255,249,238,.07);color:var(--text-light);font:inherit}
+#wish textarea{resize:vertical;min-height:96px}
+#wish .pick{display:flex;gap:10px;justify-content:center;margin:6px 0 12px}
+#wish .pick label{flex:1;position:relative;margin:0}
+#wish .pick input{position:absolute;opacity:0}
+#wish .pick span{display:block;text-align:center;padding:9px 8px;border:1px solid rgba(242,195,107,.55);border-radius:99px;background:rgba(255,249,238,.08);color:var(--text-light);font-size:.82rem;cursor:pointer}
+#wish .pick :checked+span{background:var(--gold);color:#2b170b;font-weight:700;border-color:var(--gold)}
+#wish button.btn.solid{width:100%;margin-top:14px;border:1px solid #b87a1e;border-radius:999px;padding:14px;background:linear-gradient(120deg,#df9f38,#f7d78b);color:#2b170b;font-weight:800;cursor:pointer;font-size:.92rem}
+#wish [role=status]{min-height:1.2em;margin-top:10px;font-size:.83rem;color:var(--gold)}
+.ants-thanks{padding:34px 14px 70px;text-align:center}
+.ants-thanks .arch{position:relative;width:min(320px,78%);margin:0 auto 14px;border:6px solid #5c0b15;outline:1px solid #f5d28a;border-radius:999px 999px 10px 10px;overflow:hidden}
+.ants-thanks .arch img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.ants-thanks .arch b{position:absolute;inset:auto 0 0;padding:38px 0 12px;background:linear-gradient(#0000,#2a0508);color:#fff}
+.ants-thanks .arch b.thanks{font:600 clamp(28px,7vw,44px) 'Dancing Script',cursive}
+.ants-thanks p{color:var(--text-muted);line-height:1.8;margin:8px 0}
+.ants-thanks .script{font:600 clamp(20px,4.5vw,28px) 'Dancing Script',cursive;color:var(--gold)}
+.ants-thanks .eb2{font:700 .72rem Quicksand,sans-serif;letter-spacing:.25em;color:var(--gold);margin:0 0 6px}
+.ants-thanks .btn{display:inline-block;margin-top:14px;padding:10px 24px;border:1px solid #f5d28a;border-radius:99px;background:none;color:#fdf4e3;font-weight:700;font-size:.85rem;cursor:pointer}
+#rsvp-section .arch{position:relative;max-width:300px;margin:0 auto 16px;border:6px solid #5c0b15;outline:1px solid #f5d28a;border-radius:999px 999px 10px 10px;overflow:hidden}
+#rsvp-section .arch img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
 
-/* DRESSCODE & THANK YOU FOOTER */
-.dresscode-dots {
-  display: flex;
-  justify-content: center;
-  gap: 16px;
-  margin-top: 16px;
-}
-.dresscode-dots span {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--ink-secondary);
-}
-.dresscode-dots i {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 2.5px solid #fff;
-  box-shadow: 0 4px 12px rgba(74, 28, 10, 0.22);
-}
 
-.thank-card {
+
+/* ===== HÀNH TRÌNH KỶ NIỆM: TIMELINE POLAROID DỌC THEO ĐƯỜNG VÀNG ===== */
+.journey { padding: 70px 14px 30px; }
+.timeline-road { position: relative; max-width: 720px; margin: 34px auto 0; padding: 0; list-style: none; }
+.timeline-road::before { content: ""; position: absolute; left: 50%; top: 6px; bottom: 6px; width: 3px; transform: translateX(-50%); background: linear-gradient(180deg, #f2c36b, #b87a1e 45%, #f2c36b); border-radius: 3px; box-shadow: 0 0 14px rgba(242, 195, 107, .35); }
+.j-stop { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; margin: 38px 0; }
+.j-stop:nth-child(odd) .polaroid { order: 2; }
+.j-node { position: absolute; left: 50%; top: 38px; transform: translateX(-50%); width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe59e, #b87a1e 70%); border: 2px solid #f7d996; box-shadow: 0 0 16px rgba(242, 195, 107, .55); display: grid; place-items: center; color: #2b170b; font-weight: 800; font-size: .82rem; z-index: 2; }
+.polaroid { background: #fff9ee; padding: 12px 12px 14px; border-radius: 10px; box-shadow: 0 14px 30px rgba(0, 0, 0, .5); transform: rotate(-3deg); transition: transform .35s ease, box-shadow .35s ease; max-width: 300px; justify-self: center; margin: 0; }
+.j-stop:nth-child(even) .polaroid { transform: rotate(3deg); }
+.polaroid:hover { transform: rotate(0deg) scale(1.03); box-shadow: 0 20px 42px rgba(0, 0, 0, .62); }
+.polaroid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; display: block; background: #2a1a20; }
+.polaroid figcaption { font-family: 'Caveat', cursive; font-size: 1.28rem; color: #5b3417; text-align: center; margin-top: 8px; line-height: 1.2; }
+.j-note { background: var(--card-cream); color: var(--ink-dark); border: 1.5px solid #d49d42; border-radius: 16px; padding: 18px 20px; box-shadow: 0 14px 34px rgba(0, 0, 0, .45); }
+.j-note b { display: block; color: var(--crimson); letter-spacing: .06em; font-size: .78rem; text-transform: uppercase; margin-bottom: 6px; }
+.j-note p { margin: 0; line-height: 1.75; font-size: .92rem; color: var(--ink-body); }
+
+/* ===== ĐỒNG BỘ TÔNG MÀU VÀNG/KEM: FORM XÁC NHẬN + LỜI CHÚC (giữ nguyên ID & logic) ===== */
+#rsvp.ants-rsvp { max-width: 660px; margin: 26px auto 0; padding: clamp(18px, 4vw, 30px); background: var(--card-cream); color: var(--ink-dark); border: 2px solid #d49d42; border-radius: 20px; box-shadow: 0 22px 60px rgba(0, 0, 0, .55); font-family: 'Be Vietnam Pro', Arial, sans-serif; text-align: left; line-height: 1.6; }
+#rsvp .rsvp-intro { padding: 20px 18px; background: linear-gradient(135deg, #f6e7cb, #fff9ee); border: 1px solid #e5c18a; color: var(--ink-dark); border-radius: 14px; text-align: center; margin-bottom: 18px; }
+#rsvp .rsvp-intro > span { font-size: 10px; letter-spacing: .18em; font-weight: 800; color: var(--crimson); }
+#rsvp .rsvp-intro h4 { font: 700 clamp(1.5rem, 4.5vw, 2rem) 'Lora', serif; color: var(--ink-dark); margin: 8px 0; }
+#rsvp .rsvp-intro p { font-size: .9rem; color: var(--ink-body); margin: 6px 0; }
+#rsvp .rsvp-intro small { font-size: .74rem; color: var(--gold-deep); }
+#rsvp .rsvp-intro b { color: var(--crimson); }
+#rsvp .rsvp-question { background: #fffdf8; border: 1px solid #d9b46c; border-radius: 14px; padding: 16px; color: var(--ink-dark); }
+#rsvp .rsvp-question > label, #rsvp legend { font-weight: 700; font-size: .88rem; color: var(--ink-dark); }
+#rsvp b { color: var(--crimson); }
+#rsvp input:not([type=radio]):not([type=file]) { background: #fffdf8; color: var(--ink-dark); border: 1.5px solid #d9b46c; border-radius: 10px; padding: 12px; }
+#rsvp .rsvp-options label { background: #fffdf8; border: 1.5px solid #d9b46c; color: var(--ink-dark); }
+#rsvp .rsvp-options label:has(input:checked) { background: #f7d996; border-color: #b87a1e; color: #2b170b; }
+#rsvp .rsvp-options input { accent-color: var(--crimson); }
+#rsvp .rsvp-payment { background: var(--card-warm); border: 1.5px solid #d49d42; }
+#rsvp .rsvp-pay-summary { background: linear-gradient(145deg, #fffaf0, #ffe9bd); border-color: #e5c18a; }
+#rsvp .rsvp-pay-title { color: var(--crimson); }
+#rsvp .rsvp-payment-description { color: var(--ink-dark); }
+#rsvp .rsvp-transfer { background: #fffdf8; border: 1px solid #e0c184; }
+#rsvp .rsvp-transfer-label { color: var(--crimson); font-weight: 800; }
+#rsvp .rsvp-bank-meta strong { color: var(--ink-dark); }
+#rsvp .rsvp-bank-number { color: var(--crimson); }
+#rsvp #rsvpCopyTransfer, #rsvp #rsvpCopyAccount { background: linear-gradient(120deg, #df9f38, #f7d78b); color: #2b170b; border: 1px solid #b87a1e; }
+#rsvp .rsvp-qr { background: #fff; border-color: #d9b46c; }
+#rsvp .rsvp-qr figcaption { color: var(--ink-body); }
+#rsvp .rsvp-upload { background: #fffdf8; border: 1.5px dashed var(--crimson); color: var(--crimson); }
+#rsvp .rsvp-upload small, #rsvp .rsvp-privacy { color: var(--ink-body); }
+#rsvp .rsvp-preview { background: #fff; border: 1px solid #e0c184; }
+#rsvp .rsvp-absent { background: var(--card-warm); color: var(--ink-dark); }
+#rsvp .rsvp-submit { background: linear-gradient(120deg, #df9f38, #f7d78b); color: #2b170b; border: 1px solid #b87a1e; border-radius: 999px; font-weight: 800; }
+#rsvpStatus { color: var(--crimson); }
+#rsvp .rsvp-draft { background: #fffaf1; border: 1px solid #e4c691; }
+#rsvp .rsvp-draft strong { color: var(--ink-dark); }
+#rsvp .rsvp-draft p { color: var(--ink-body); }
+#rsvp #rsvpClearDraft { color: var(--crimson); border-color: #d5ad78; }
+#rsvp-section .arch { border: 6px solid #fff9ee; outline: 1px solid #d49d42; background: #fff9ee; border-radius: 14px; max-width: 260px; }
+
+/* Khối lời chúc đồng bộ thẻ kem/vàng */
+.ants-wish-sec .wrap { max-width: 660px; }
+#wish { max-width: 660px; margin: 18px auto 0; background: var(--card-cream); color: var(--ink-dark); border: 2px solid #d49d42; border-radius: 20px; padding: clamp(18px, 4vw, 28px); box-shadow: 0 22px 60px rgba(0, 0, 0, .55); text-align: left; }
+#wish label { color: var(--ink-dark); font-weight: 700; }
+#wish input:not([type=radio]), #wish textarea { background: #fffdf8; color: var(--ink-dark); border: 1.5px solid #d9b46c; }
+#wish .pick span { background: #fffdf8; color: var(--ink-dark); border-color: #d9b46c; }
+#wish .pick :checked + span { background: linear-gradient(120deg, #df9f38, #f7d78b); color: #2b170b; border-color: #b87a1e; }
+#wish button.btn.solid { background: linear-gradient(120deg, #df9f38, #f7d78b); color: #2b170b; }
+#wish [role=status] { color: var(--crimson); }
+.ants-wish-sec .wishes { background: #fffdf8; border: 1px solid #e0c184; color: var(--ink-dark); }
+.ants-thanks .btn { border-color: #b87a1e; background: linear-gradient(120deg, rgba(223, 159, 56, .18), rgba(247, 215, 139, .18)); color: var(--gold); }
+
+/* Quầng sáng vàng nhẹ ở hai rìa màn hình rộng */
+.edge-glow { position: fixed; top: 16%; width: 32vw; height: 62vh; z-index: 0; pointer-events: none; filter: blur(60px); opacity: .26; border-radius: 50%; background: radial-gradient(circle, rgba(184, 122, 30, .55), transparent 70%); }
+.edge-glow.left { left: -13vw; }
+.edge-glow.right { right: -13vw; }
+@media (max-width: 940px) { .edge-glow { display: none; } }
+
+footer {
   text-align: center;
+  padding: 46px 20px 56px;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  line-height: 1.8;
+  border-top: 1px solid rgba(242, 195, 107, 0.18);
 }
-.thank-script {
-  font-family: 'Dancing Script', cursive;
-  font-size: clamp(32px, 6vw, 46px);
-  color: var(--crimson);
-  margin: 4px 0 10px;
+footer strong { display: block; color: var(--gold); letter-spacing: 0.28em; margin-bottom: 8px; }
+
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.85s ease, transform 0.85s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 720px) {
+  main { border-left: 0; border-right: 0; }
+  section { padding: 64px 14px; }
+  .timeline { grid-template-columns: 1fr; }
+  .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .photo.memory-flip-card { height: 210px; }
+  .event-grid, .rsvp-options, .rsvp-bank-meta { grid-template-columns: 1fr; }
+  .reel-card { width: 112px; }
+  .reel-card .reel-image { height: 95px; }
 }
-.btn-back {
-  margin-top: 16px;
-  padding: 11px 24px;
-  border-radius: 999px;
-  border: 1.5px solid var(--crimson);
-  background: transparent;
-  color: var(--crimson);
-  font-weight: 700;
-  cursor: pointer;
-}
-.btn-back:hover { background: var(--crimson); color: #fff; }
 </style>
 </head>
 <body>
 
-<!-- Canvas hiệu ứng động 2 bên lề (giấy trang trí rơi + pháo hoa lễ hội) -->
-<canvas id="fxCanvas" aria-hidden="true"></canvas>
+<!-- Canvas hiệu ứng pháo hoa & giấy trang trí động ở hai bên lề -->
+<canvas id="celebrationCanvas"></canvas>
+<div class="edge-glow left" aria-hidden="true"></div>
+<div class="edge-glow right" aria-hidden="true"></div>
 
-<!-- Trang trí lề trái/phải đung đưa -->
-<div class="side-decor left" aria-hidden="true">
-  <svg class="hanging-lantern" viewBox="0 0 64 110">
-    <line x1="32" y1="0" x2="32" y2="22" stroke="#9e1b20" stroke-width="2.5"/>
-    <ellipse cx="32" cy="52" rx="22" ry="28" fill="#b81d24" stroke="#f5c654" stroke-width="3"/>
-    <ellipse cx="32" cy="52" rx="11" ry
+<audio id="music" loop preload="auto">
+  <source src="./nhac-nen.mp3" type="audio/mpeg">
+  <source src="./audio/nhac-nen.mp3" type="audio/mpeg">
+</audio>
+<button aria-label="Bật hoặc tắt nhạc" class="music" id="musicBtn">
+  <span class="equalizer"><i></i><i></i><i></i><i></i></span>
+  <span id="musicLabel">Bật nhạc</span>
+</button>
+
+<!-- Màn hình mở phong bì -->
+<div id="intro">
+  <div class="intro-card">
+    <div class="eyebrow">ANTS HOUSE · 2026–2027</div>
+    <div class="envelope" id="openEnvelope">
+      <div class="envelope-letter">THƯ MỜI HỘI NGỘ<br/><small>FOR OUR ANTS FAMILY</small></div>
+      <div class="seal">A</div>
+    </div>
+    <h2 class="serif" style="font-size:clamp(1.9rem,6.5vw,3.1rem);font-weight:600;margin:0 0 12px;color:#fdf4e3">
+      Có một cuộc hẹn<br/><em style="color:var(--gold)">muốn gửi đến anh/chị</em>
+    </h2>
+    <p style="color:var(--text-muted);line-height:1.8">Một lời mời trân trọng dành cho đại gia đình Ants House cùng trở về chung vui.</p>
+    <button class="open-btn" id="openBtn">MỞ THƯ MỜI <span>✦</span></button>
+    <div class="hint">Chạm để mở · Âm nhạc và pháo hoa sẽ bắt đầu cùng lời mời</div>
+  </div>
+</div>
+
+<main>
+  <!-- HERO + TƯƠNG TÁC THẮP LỬA + THẺ CÀO -->
+  <header class="hero">
+    <div class="orbit"></div>
+    <div aria-hidden="true" class="hero-reel">
+      <div class="reel-card"><div class="reel-image"><img alt="Khoảnh khắc Ants House 1" src="images/ants-01.jpg"/></div></div>
+      <div class="reel-card"><div class="reel-image"><img alt="Khoảnh khắc Ants House 2" src="images/ants-02.jpg"/></div></div>
+      <div class="reel-card"><div class="reel-image"><img alt="Khoảnh khắc Ants House 3" src="images/ants-03.jpg"/></div></div>
+      <div class="reel-card"><div class="reel-image"><img alt="Khoảnh khắc Ants House 4" src="images/ants-04.jpg"/></div></div>
+      <div class="reel-card"><div class="reel-image"><img alt="Khoảnh khắc Ants House 5" src="images/ants-05.jpg"/></div></div>
+      <div class="reel-card"><div class="reel-image"><img alt="Khoảnh khắc Ants House 6" src="images/ants-06.jpg"/></div></div>
+    </div>
+
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="logo">A N T S &nbsp; H O U S E</div>
+        <div class="eyebrow">A LITTLE INVITATION · A BIG REUNION</div>
+        <h1>HỘI NGỘ<span>2026 — 2027</span></h1>
+
+        <!-- Bước tương tác trước khúc cào thẻ -->
+        <div class="pre-scratch-box" id="preScratchBox">
+          <p class="pre-scratch-title">Chạm vào 3 đốm lửa bên dưới để đánh thức thẻ bí mật của Ants House</p>
+          <div class="spark-row">
+            <button type="button" class="spark-node" data-spark="0">🔥<span>Ký ức</span></button>
+            <button type="button" class="spark-node" data-spark="1">✨<span>Gắn kết</span></button>
+            <button type="button" class="spark-node" data-spark="2">💛<span>Nhiệt huyết</span></button>
+          </div>
+          <p class="spark-status" id="sparkStatus">Đã thắp sáng 0 / 3 đốm lửa</p>
+        </div>
+
+        <!-- Khúc cào thẻ -->
+        <div class="scratch-intro" id="scratchIntro">
+          <p class="scratch-lead">Ngọn lửa đã sáng! Cào nhẹ lớp nhũ vàng để mở tên chương trình...</p>
+          <div aria-label="Thẻ cào khám phá tên chương trình" class="scratch-card" id="scratchCard">
+            <div class="scratch-reveal">
+              <small>CHƯƠNG TRÌNH ĐẶC BIỆT</small>
+              <strong id="programName">HỘI NGỘ 2026 – 2027</strong>
+            </div>
+            <canvas aria-label="Cào lớp phủ để khám phá tên chương trình" id="scratchCanvas"></canvas>
+          </div>
+          <div class="scratch-instruction">✦ CÀO NHẸ TRÊN THẺ ĐỂ KHÁM PHÁ ✦</div>
+        </div>
+
+        <!-- Lời mời hiện ra sau khi cào xong -->
+        <div aria-hidden="true" class="hero-message" id="heroMessage">
+          <p>“Một năm nữa lại qua, Ants House thương mời anh/chị về chung vui tại chương trình Hội Ngộ 2026 – 2027. Nơi những câu chuyện cũ được kể lại và ngọn lửa nhiệt huyết tiếp tục được truyền trao.”</p>
+          <button class="open-btn" onclick="document.querySelector('#story').scrollIntoView({behavior:'smooth'})">ĐỌC THƯ MỜI CHI TIẾT <span>↓</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="scroll">CUỘN XUỐNG ĐỂ XEM THƯ MỜI ↓</div>
+  </header>
+
+  <!-- SECTION THƯ MỜI CHÍNH THỨC -->
+  <section class="story" id="story">
+    <div class="wrap center reveal">
+      <div class="eyebrow">THƯ MỜI TRÂN TRỌNG</div>
+      <h2 class="section-title">Gửi đại gia đình<br/><em>Ants House</em></h2>
+      <p class="lead">Lời mời dành cho các anh/chị, các bạn và tất cả những mảnh ghép đã làm nên thanh xuân của Ants House.</p>
+
+      <div class="invitation-letter-card">
+        <span class="letter-badge">THƯ MỜI HỘI NGỘ 2026 – 2027</span>
+        <h3>Thương mời anh/chị về chung vui!</h3>
+        <div class="invitation-quote">
+          “Một năm nữa lại qua, Ants House thương mời anh/chị về chung vui tại chương trình Hội Ngộ 2026 – 2027. Nơi những câu chuyện cũ được kể lại và ngọn lửa nhiệt huyết tiếp tục được truyền trao.”
+        </div>
+        <p>Có thể chúng ta đã có những ngày thật bận rộn với công việc, những lịch trình riêng và cả những hành trình mới. Có người vẫn đang đồng hành mỗi ngày, có người đã rẽ sang một ngã đường khác, nhưng những kỷ niệm tại Ants House vẫn luôn là một phần thật đẹp.</p>
+        <p>Sự hiện diện của anh/chị chính là niềm vui lớn nhất để ngày hội ngộ thêm trọn vẹn và ấm áp.</p>
+        <div class="letter-sign">Thân gửi từ Ban Tổ Chức Ants House 💛</div>
+      </div>
+    </div>
+
+    <div class="wrap timeline">
+      <article class="moment reveal"><b>01 · REMEMBER</b><h3>Những ngày đã qua</h3><p>Từ những lần gặp gỡ đầu tiên đến những hoạt động, tiếng cười và kỷ niệm mà mỗi người vẫn giữ cho riêng mình.</p></article>
+      <article class="moment reveal"><b>02 · RECONNECT</b><h3>Những người trở lại</h3><p>Không phân biệt khóa, nhiệm kỳ hay vai trò. Chỉ cần từng là một phần của Ants House, anh/chị luôn có một chỗ trong cuộc hẹn này.</p></article>
+      <article class="moment reveal"><b>03 · PASS THE TORCH</b><h3>Truyền trao ngọn lửa</h3><p>Gặp lại nhau không chỉ để kể chuyện cũ, mà còn để tiếp thêm ngọn lửa nhiệt huyết cho những chặng đường phía trước.</p></article>
+    </div>
+  </section>
+
+  <!-- SECTION 6 TẤM ẢNH LẬT KỶ NIỆM -->
+  <section class="gallery" id="memories">
+    <div class="wrap center reveal">
+      <div class="eyebrow">OUR LITTLE TIME CAPSULE</div>
+      <h2 class="section-title">Có những điều<br/><em>mình muốn giữ lại</em></h2>
+      <p class="lead">Mỗi tấm ảnh là một mảnh ghép của Ants House — một ngày đáng nhớ, một khoảnh khắc bình dị, hay những con người đã làm nên một thanh xuân thật đẹp.</p>
+      <p class="memory-flip-hint">↻ CHẠM VÀO TỪNG TẤM ẢNH ĐỂ LẬT XEM LỜI NHẮN MẶT SAU ✦</p>
+
+      <div class="photo-grid">
+        <article class="photo memory-flip-card" role="button" tabindex="0">
+          <div class="memory-flip-inner">
+            <div class="memory-face memory-front"><div class="photo-frame"><img alt="Đại gia đình Ants House" src="images/ants-01.jpg"/></div><span class="memory-front-mark">↻ CHẠM ĐỂ LẬT</span></div>
+            <div class="memory-face memory-back"><span class="memory-back-star">✦</span><p>Đôi khi chỉ cần nhìn lại một tấm hình, cả một căn phòng thân quen như hiện về.</p><small>NHỮNG NGÀY MÌNH CÓ NHAU</small></div>
+          </div>
+        </article>
+        <article class="photo memory-flip-card" role="button" tabindex="0">
+          <div class="memory-flip-inner">
+            <div class="memory-face memory-front"><div class="photo-frame"><img alt="Khoảnh khắc tập thể Ants House" src="images/ants-02.jpg"/></div><span class="memory-front-mark">↻ CHẠM ĐỂ LẬT</span></div>
+            <div class="memory-face memory-back"><span class="memory-back-star">✦</span><p>Có những lần gặp gỡ tưởng bình thường, vậy mà sau này lại thành điều mình nhớ nhất.</p><small>MỘT CUỘC HẸN THÂN QUEN</small></div>
+          </div>
+        </article>
+        <article class="photo memory-flip-card" role="button" tabindex="0">
+          <div class="memory-flip-inner">
+            <div class="memory-face memory-front"><div class="photo-frame"><img alt="Kỷ niệm cùng màu áo Ants House" src="images/ants-03.jpg"/></div><span class="memory-front-mark">↻ CHẠM ĐỂ LẬT</span></div>
+            <div class="memory-face memory-back"><span class="memory-back-star">✦</span><p>Sắc áo vàng, những nụ cười và cảm giác mình luôn có một nơi để thuộc về.</p><small>MÀU ÁO CỦA CHÚNG TA</small></div>
+          </div>
+        </article>
+        <article class="photo memory-flip-card" role="button" tabindex="0">
+          <div class="memory-flip-inner">
+            <div class="memory-face memory-front"><div class="photo-frame"><img alt="Hoạt động buổi tối của Ants House" src="images/ants-04.jpg"/></div><span class="memory-front-mark">↻ CHẠM ĐỂ LẬT</span></div>
+            <div class="memory-face memory-back"><span class="memory-back-star">✦</span><p>Đêm có thể khép lại, nhưng tiếng cười và những khoảnh khắc ấy vẫn còn ở đây.</p><small>NHỮNG ĐIỀU CÒN SÁNG</small></div>
+          </div>
+        </article>
+        <article class="photo memory-flip-card" role="button" tabindex="0">
+          <div class="memory-flip-inner">
+            <div class="memory-face memory-front"><div class="photo-frame"><img alt="Những thành viên Ants House" src="images/ants-05.jpg"/></div><span class="memory-front-mark">↻ CHẠM ĐỂ LẬT</span></div>
+            <div class="memory-face memory-back"><span class="memory-back-star">✦</span><p>Mỗi người góp một câu chuyện, ghép lại thành một hành trình thật đáng quý.</p><small>MỘT HÀNH TRÌNH CHUNG</small></div>
+          </div>
+        </article>
+        <article class="photo memory-flip-card" role="button" tabindex="0">
+          <div class="memory-flip-inner">
+            <div class="memory-face memory-front"><div class="photo-frame"><img alt="Các thế hệ thành viên Ants House" src="images/ants-06.jpg"/></div><span class="memory-front-mark">↻ CHẠM ĐỂ LẬT</span></div>
+            <div class="memory-face memory-back"><span class="memory-back-star">✦</span><p>Dù mỗi người đi trên một con đường, chúng ta vẫn có chung một điểm hẹn.</p><small>HẸN NGÀY TRỞ VỀ</small></div>
+          </div>
+        </article>
+      </div>
+
+      <div aria-live="polite" class="memory-progress">
+        <div class="memory-progress-top"><span>KỶ NIỆM BẠN ĐÃ KHÁM PHÁ</span><strong id="memoryProgressLabel">0 / 6</strong></div>
+        <div class="memory-progress-track"><span id="memoryProgressBar"></span></div>
+      </div>
+
+      <div aria-hidden="true" class="memory-ending" id="memoryEnding">
+        <div class="eyebrow" style="color:var(--crimson)">VÀ ĐIỀU MÌNH GIỮ LẠI</div>
+        <h3>Chúng ta vẫn có <em>một nơi để quay về.</em></h3>
+        <p>Rồi mỗi người sẽ lại đi về một phía. Nhưng có những nơi, dù đã rời xa, ta vẫn thấy mình thuộc về. Ants House là một nơi như thế.</p>
+        <strong>Hẹn gặp lại nhau — không chỉ trong những tấm ảnh, mà ngay trước mắt. ♡</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION ĐẾM NGƯỢC & LỊCH -->
+  <section class="date-section" id="date">
+    <div class="wrap center reveal">
+      <div class="eyebrow">THE DAY WE MEET AGAIN</div>
+      <h2 class="section-title">Đánh dấu một ngày<br/><em>mình gặp lại nhau</em></h2>
+      <p class="lead">Tháng Mười Hai có rất nhiều ngày, nhưng có một ngày đang chờ tất cả chúng ta cùng trở về.</p>
+
+      <div class="calendar-shell">
+        <div class="calendar-top">
+          <div class="calendar-month">Tháng Mười Hai</div>
+          <div class="calendar-year">DECEMBER<br/>2026</div>
+        </div>
+
+        <div class="countdown-stage" id="numberStage">
+          <div class="countdown-kicker">THỜI GIAN CÒN LẠI</div>
+          <div class="countdown-grid" role="timer">
+            <div class="countdown-unit"><strong id="countDays">--</strong><span>NGÀY</span></div>
+            <div class="countdown-unit"><strong id="countHours">--</strong><span>GIỜ</span></div>
+            <div class="countdown-unit"><strong id="countMinutes">--</strong><span>PHÚT</span></div>
+            <div class="countdown-unit"><strong id="countSeconds">--</strong><span>GIÂY</span></div>
+          </div>
+          <div class="countdown-date">26 · 12 · 2026</div>
+        </div>
+
+        <div class="mini-calendar" aria-label="Lịch tháng 12 năm 2026">
+          <div class="mini-weekdays"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span></div>
+          <div class="mini-days">
+            <span></span><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+            <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span>
+            <span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span>
+            <span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span class="day-26">26</span>
+            <span>27</span><span>28</span><span>29</span><span>30</span><span>31</span>
+          </div>
+        </div>
+
+        <a class="gold-action" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=H%E1%BB%98I%20NG%E1%BB%98%20ANTS%20HOUSE%202026%E2%80%932027&dates=20261226T170000/20261226T203000&ctz=Asia%2FHo_Chi_Minh&details=H%E1%BB%99i%20ng%E1%BB%99%20%C4%91%E1%BA%A1i%20gia%20%C4%91%C3%ACnh%20Ants%20House&location=Angel%20Coffee%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng" target="_blank" rel="noopener">＋ THÊM VÀO GOOGLE CALENDAR</a>
+        <div class="calendar-foot"><span>✦ Một ngày dành cho đại gia đình</span><strong>26 · 12 · 2026</strong></div>
+      </div>
+      <p class="calendar-hint">“Có một cuộc hẹn, mình đừng lỡ nhau nhé.”</p>
+    </div>
+  </section>
+
+  <!-- SECTION ĐỊA ĐIỂM -->
+  <section class="event" id="event">
+    <div class="wrap center reveal">
+      <div class="eyebrow">SAVE THE DATE</div>
+      <h2 class="section-title">Vậy thì, <em>hẹn gặp nhau nhé!</em></h2>
+      <p class="lead">Một cuộc hẹn sẽ trọn vẹn hơn khi có đủ những gương mặt thân quen. Ants House mong được đón tiếp anh/chị.</p>
+
+      <div class="event-panel">
+        <div class="eyebrow">ANTS HOUSE PRESENTS</div>
+        <h3>HỘI NGỘ 2026–2027</h3>
+        <div class="event-grid">
+          <div class="event-item"><span>Thời gian</span><strong>26.12.2026 · 17:00</strong></div>
+          <div class="event-item"><span>Địa điểm</span><strong>Angel Coffee · Đà Nẵng</strong></div>
+        </div>
+        <p class="event-note">Hãy dành một khoảng thời gian để trở về, gặp lại những người bạn cũ và cùng đại gia đình Ants House tạo nên một ngày thật đáng nhớ.</p>
+        <a class="gold-action" href="https://www.google.com/maps/place/Angel+Coffee/@16.0669915,108.1883654,17z/data=!3m1!4b1!4m6!3m5!1s0x3142191be4a3dac7:0xb2b61fdd315bc4ed!8m2!3d16.0669915!4d108.1883654!16s%2Fg%2F11sshqddqk?entry=ttu" target="_blank" rel="noopener">MỞ VỊ TRÍ TRÊN GOOGLE MAPS ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HÀNH TRÌNH KỶ NIỆM: 5 CHẶNG POLAROID DỌC THEO ĐƯỜNG VÀNG -->
+  <section class="journey reveal" id="journey">
+    <div class="wrap center">
+      <div class="eyebrow">OUR JOURNEY</div>
+      <h2 class="section-title">Hành trình <em>kỷ niệm</em></h2>
+      <p class="lead"> Những ngày Ants House cùng nhau đi qua.</p>
+      <ol class="timeline-road">
+        <li class="j-stop">
+          <span class="j-node">1</span>
+          <figure class="polaroid"><img src="images/ants-01.jpg" alt="Ngày đầu bỡ ngỡ"><figcaption>Ngày đầu bỡ ngỡ</figcaption></figure>
+          <div class="j-note"><b>01 · Ngày đầu bỡ ngỡ</b><p>Những buổi gặp đầu tiên còn rụt rè, ai rồi cũng quen dần với một gia đình mới mang tên Ants House.</p></div>
+        </li>
+        <li class="j-stop">
+          <span class="j-node">2</span>
+          <figure class="polaroid"><img src="images/ants-02.jpg" alt="Bao mùa chương trình"><figcaption>Bao mùa chương trình</figcaption></figure>
+          <div class="j-note"><b>02 · Bao mùa chương trình</b><p>Từ hoạt động này đến hoạt động khác, cùng những kế hoạch, những đêm cùng nhau chuẩn bị và chạy chương trình.</p></div>
+        </li>
+        <li class="j-stop">
+          <span class="j-node">3</span>
+          <figure class="polaroid"><img src="images/ants-03.jpg" alt="Tiếng cười còn mãi"><figcaption>Tiếng cười còn mãi</figcaption></figure>
+          <div class="j-note"><b>03 · Tiếng cười còn mãi</b><p>Không chỉ công việc, đó là những câu chuyện vui, những bữa cơm nhóm và tiếng cười khó quên giữa mọi người.</p></div>
+        </li>
+        <li class="j-stop">
+          <span class="j-node">4</span>
+          <figure class="polaroid"><img src="images/ants-04.jpg" alt="Ngọn lửa được truyền trao"><figcaption>Ngọn lửa được truyền trao</figcaption></figure>
+          <div class="j-note"><b>04 · Ngọn lửa được truyền trao</b><p>Nhiệm kỳ nối tiếp nhiệm kỳ, kinh nghiệm và nhiệt huyết ấy vẫn được khéo léo trao tận tay thế hệ sau.</p></div>
+        </li>
+        <li class="j-stop">
+          <span class="j-node">5</span>
+          <figure class="polaroid"><img src="images/ants-05.jpg" alt="Gặp lại nhau"><figcaption>Gặp lại nhau</figcaption></figure>
+          <div class="j-note"><b>05 · Gặp lại nhau</b><p>Và hôm nay, tất cả quay về điểm hẹn cũ, để cùng nhau viết thêm một trang kỷ niệm thật ấm áp.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PHẦN XÁC NHẬN THAM DỰ: FORM CHUYỂN KHOẢN + ẢNH MINH CHỨNG NGUYÊN BẢN TỪ INDEX1 -->
+  <section class="rsvp-section" id="rsvp-section">
+    <div class="wrap center reveal">
+      <div class="eyebrow">A LITTLE REPLY FROM YOU</div>
+      <h2 class="section-title">Anh/chị sẽ <em>đến chứ?</em></h2>
+      <p class="lead">Tụi mình rất mong được biết ai sẽ có mặt trong ngày gặp lại.</p>
+
+      <div class="arch"><img data-anh="xacNhan" alt="Ảnh Ants House"></div><form id="rsvp" class="ants-rsvp">
+  <div class="rsvp-intro"><span>ANTS HOUSE · HỘI NGỘ</span><h4>Hẹn gặp bạn tại Hội Ngộ!</h4><p>Vui lòng xác nhận để ban tổ chức chuẩn bị chu đáo.</p><small><b>*</b> Thông tin bắt buộc</small></div>
+  <div class="rsvp-draft" id="rsvpDraftPanel"><div><strong id="rsvpDraftTitle">Tự động lưu bản nháp</strong><p id="rsvpDraftStatus" role="status" aria-live="polite">Thông tin được giữ trên trình duyệt này tối đa 24 giờ. Bạn có thể quay lại bất cứ lúc nào nhé.</p></div><button type="button" id="rsvpClearDraft" hidden>Xóa bản nháp</button></div>
+  <div class="rsvp-question"><label for="rsvpName">01 · Họ và tên <b>*</b></label><input id="rsvpName" name="name" required maxlength="80" autocomplete="name" placeholder="Nhập họ và tên của bạn"></div>
+  <fieldset class="rsvp-question"><legend>02 · Bạn là <b>*</b></legend><div class="rsvp-options"><label><input type="radio" name="role" value="Thành viên" required><span>Thành viên</span></label><label><input type="radio" name="role" value="Cựu thành viên" required><span>Cựu thành viên</span></label></div></fieldset>
+  <fieldset class="rsvp-question"><legend>03 · Bạn có tham dự không? <b>*</b></legend><div class="rsvp-options"><label><input type="radio" name="attend" value="Sẽ tham dự" required><span>Mình sẽ tham dự</span></label><label><input type="radio" name="attend" value="Tiếc quá" required><span>Tiếc quá, mình không thể tham dự</span></label></div></fieldset>
+  <fieldset id="rsvpPayment" class="rsvp-question rsvp-payment" hidden disabled><legend>04 · Xác nhận đóng phí <b>*</b></legend>
+    <div class="rsvp-pay-summary">
+      <div class="rsvp-pay-title">CHI PHÍ THAM DỰ HỘI NGỘ</div>
+      <p id="rsvpPaymentDescription" class="rsvp-payment-description"></p>
+    </div>
+    <!-- Thong tin tai khoan: sua ten ngan hang, chu tai khoan va so tai khoan tai day; doi chieu voi anh QR. -->
+    <div class="rsvp-transfer rsvp-bank">
+      <span class="rsvp-transfer-label">Thông tin tài khoản nhận tiền</span>
+      <div class="rsvp-bank-meta">
+        <div><span>Ngân hàng</span><strong>Vietcombank</strong></div>
+        <div><span>Chủ tài khoản</span><strong>NGUYEN DUC TAI</strong></div>
+      </div>
+      <span class="rsvp-transfer-label">Số tài khoản</span>
+      <div class="rsvp-transfer-row"><strong id="rsvpAccountNumber" class="rsvp-bank-number">1039855018</strong><button id="rsvpCopyAccount" type="button">Sao chép</button></div>
+      <span id="rsvpAccountCopyStatus" class="rsvp-copy-status" role="status" aria-live="polite"></span>
+    </div>
+    <div class="rsvp-transfer">
+      <span class="rsvp-transfer-label">Nội dung chuyển khoản</span>
+      <div class="rsvp-transfer-guide" style="font-size:14px;line-height:1.6;color:#79502e;margin-bottom:12px">
+        <strong>Cú pháp:</strong> HỌ VÀ TÊN KHÔNG DẤU + HOI NGO 2026 2027
+      </div>
+      <div style="border-top:1px solid #e5c18a;padding-top:12px">
+        <span class="rsvp-transfer-label">Ví dụ nội dung chuyển khoản</span>
+        <div class="rsvp-transfer-row"><strong id="rsvpTransferText">NGUYEN VAN A HOI NGO 2026 2027</strong><button id="rsvpCopyTransfer" type="button">Sao chép mẫu</button></div>
+        <small><strong style="color:#931923;font-size:inherit">Lưu ý:</strong> <strong>Vui lòng thay NGUYEN VAN A bằng họ và tên không dấu của bạn và kiểm tra đúng cú pháp trước khi chuyển khoản để ban tổ chức thuận tiện đối soát nhé.</strong></small>
+        <span id="rsvpCopyStatus" class="rsvp-copy-status" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+    <p id="rsvpPayInstruction">Quét mã QR, kiểm tra người nhận và số tiền trước khi chuyển khoản, sau đó tải ảnh minh chứng bên dưới.</p>
+    <figure class="rsvp-qr"><img id="rsvpQr" alt="Mã QR thu tiền Hội Ngộ"><figcaption>Mã QR chuyển khoản</figcaption></figure><p id="rsvpQrError" hidden role="alert">Chưa tải được mã QR. Vui lòng liên hệ ban tổ chức trước khi thanh toán.</p>
+    <label class="rsvp-proof-label" for="rsvpProof">Ảnh minh chứng chuyển khoản <b>*</b></label>
+    <label class="rsvp-upload" for="rsvpProof"><span class="rsvp-upload-icon" aria-hidden="true">↑</span><strong>Chọn ảnh minh chứng</strong><small>JPG, PNG, WEBP · tối đa 10 MB</small><input type="file" id="rsvpProof" accept="image/jpeg,image/png,image/webp"></label>
+    <div id="rsvpPreview" class="rsvp-preview" hidden><img id="rsvpPreviewImage" alt="Ảnh minh chứng đã chọn"><div><span id="rsvpFileName"></span><button type="button" id="rsvpRemove" class="rsvp-remove">Xóa ảnh</button></div></div>
+    <p class="rsvp-privacy">Chỉ gửi ảnh giao dịch cần thiết; che số dư, số tài khoản không cần thiết và dữ liệu cá nhân khác. Ảnh chỉ dành cho ban tổ chức đối soát.</p>
+  </fieldset>
+  <div id="rsvpAbsent" class="rsvp-absent" hidden>Cảm ơn bạn đã phản hồi. Hẹn gặp bạn trong những dịp tiếp theo!</div>
+  <button class="btn solid rsvp-submit" type="submit">Gửi xác nhận</button><p id="rsvpStatus" role="status" aria-live="polite"></p>
+</form>
+
+    </div>
+  </section>
+
+  <!-- LỜI CHÚC GỬI ANTS HOUSE (nguyên bản index1) -->
+  <section class="ants-wish-sec reveal" id="wishes-sec">
+    <div class="wrap center">
+      <div class="eyebrow">LỜI NHẮN GỬI NHAU</div>
+      <h2 class="section-title">Vài lời <em>gửi Ants House</em></h2>
+      <p class="lead">Để lại một lời chúc nhỏ cho đại gia đình trước ngày hội ngộ nhé.</p>
+      <div class="wishes" id="wishes"></div><form id="wish"><label>Tên của bạn<input name="name" required maxlength="80"></label>Ai sẽ thấy lời nhắn này?<div class="pick"><label><input type="radio" name="show" value="Tất cả mọi người" checked><span>Tất cả mọi người</span></label><label><input type="radio" name="show" value="Chỉ ban tổ chức"><span>Chỉ ban tổ chức</span></label></div><label>Lời nhắn<textarea name="text" required maxlength="1000" rows="4"></textarea></label><button class="btn solid">Gửi lời chúc</button><p role="status"></p></form>
+    </div>
+  </section>
+
+  <!-- LỜI CẢM ƠN CUỐI THIỆP (nguyên bản index1) -->
+  <section class="ants-thanks reveal" id="thanks-sec">
+    <div class="arch"><img data-anh="camOn" alt="Ảnh Ants House"><b class=thanks>Thank you!</b></div><p>Sự hiện diện của bạn là niềm vui của cả Ants House.</p><p class="script">Once an Ant, always a part of the family.</p><p class="eb2">HỘI NGỘ 2026 – 2027 · SEE YOU THERE ♡</p><button id="backBtn" class="btn" type="button">Quay lại phong bì</button>
+  </section>
+
+  <footer>
+    <strong>ANTS HOUSE · 2026–2027</strong>
+    Nơi những câu chuyện cũ được kể lại và ngọn lửa nhiệt huyết tiếp tục được truyền trao.
+  </footer>
+</main>
+
+<script>
+// 1. NHẠC NỀN TỆP nhac-nen.mp3 (cạnh file HTML, hoặc trong thư mục ./audio) — PHÁT NGAY KHI MỞ THƯ
+const bgMusic = document.getElementById('music');
+bgMusic.volume = 0.7;
+bgMusic.loop = true;
+let musicOn = false, musicRequested = false;
+function setMusicLabel(text) { const el = document.getElementById('musicLabel'); if (el) el.textContent = text; }
+function startMusic() {
+  musicRequested = true;
+  bgMusic.play()
+    .then(() => { musicOn = true; setMusicLabel('Đang phát'); })
+    .catch(() => setMusicLabel('Chạm để bật nhạc'));
+}
+function toggleMusic() {
+  if (musicOn) { bgMusic.pause(); musicOn = false; setMusicLabel('Bật nhạc'); }
+  else startMusic();
+}
+document.getElementById('musicBtn').addEventListener('click', toggleMusic);
+bgMusic.addEventListener('play', () => { musicOn = true; setMusicLabel('Đang phát'); });
+bgMusic.addEventListener('pause', () => { if (musicRequested) { musicOn = false; setMusicLabel('Bật nhạc'); } });
+bgMusic.addEventListener('error', () => setMusicLabel('Nhạc chưa có sẵn'));
+// Dự phòng: chạm lần đầu tiên trên trang cũng thử phát nhạc
+document.addEventListener('pointerdown', function onceMusic() { startMusic(); document.removeEventListener('pointerdown', onceMusic); }, { once: true });
+
+// 2. MỞ PHONG BÌ + BẮN PHÁO HOA CHÀO MỪNG
+function openLetter() {
+  const env = document.getElementById('openEnvelope');
+  if (env.classList.contains('opened')) return;
+  env.classList.add('opened');
+  startMusic();
+  document.getElementById('openBtn').textContent = 'THƯ MỜI ĐANG MỞ ✦';
+  setTimeout(() => {
+    document.getElementById('intro').classList.add('hide');
+    document.querySelector('.hero').classList.add('reel-start');
+    launchBurstFirework(window.innerWidth * 0.15, window.innerHeight * 0.3);
+    launchBurstFirework(window.innerWidth * 0.85, window.innerHeight * 0.3);
+    setTimeout(() => document.querySelectorAll('.reveal').forEach(el => observer.observe(el)), 250);
+  }, 950);
+}
+document.getElementById('openBtn').addEventListener('click', openLetter);
+document.getElementById('openEnvelope').addEventListener('click', openLetter);
+
+// 3. TƯƠNG TÁC THẮP SÁNG 3 ĐỐM LỬA TRƯỚC KHÚC CÀO THẺ
+(() => {
+  const nodes = document.querySelectorAll('.spark-node');
+  const statusEl = document.getElementById('sparkStatus');
+  const preBox = document.getElementById('preScratchBox');
+  const scratchIntro = document.getElementById('scratchIntro');
+  let litCount = 0;
+
+  nodes.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      if (btn.classList.contains('lit')) return;
+      btn.classList.add('lit');
+      litCount++;
+      const rect = btn.getBoundingClientRect();
+      launchBurstFirework(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      if (statusEl) statusEl.textContent = `Đã thắp sáng ${litCount} / 3 đốm lửa`;
+
+      if (litCount === 3) {
+        if (statusEl) statusEl.textContent = 'Ngọn lửa nhiệt huyết đã bừng sáng! Đang mở thẻ bí mật...';
+        setTimeout(() => {
+          preBox.classList.add('done');
+          scratchIntro.classList.add('active');
+          initScratchCard();
+        }, 550);
+      }
+    });
+  });
+})();
+
+// 4. THẺ CÀO BẬT MÍ
+function initScratchCard() {
+  const canvas = document.getElementById('scratchCanvas');
+  if (!canvas || canvas.dataset.ready) return;
+  canvas.dataset.ready = '1';
+  const ctx = canvas.getContext('2d');
+  const rect = canvas.getBoundingClientRect();
+  const dpr = Math.max(1, window.devicePixelRatio || 1);
+  canvas.width = Math.round(rect.width * dpr);
+  canvas.height = Math.round(rect.height * dpr);
+  ctx.scale(dpr, dpr);
+  const w = rect.width, h = rect.height;
+
+  const grad = ctx.createLinearGradient(0, 0, w, h);
+  grad.addColorStop(0, '#c28833');
+  grad.addColorStop(0.4, '#f5d487');
+  grad.addColorStop(0.75, '#b37828');
+  grad.addColorStop(1, '#edd089');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, w, h);
+
+  for (let i = 0; i < 500; i++) {
+    ctx.fillStyle = `rgba(255,255,255,${Math.random() * 0.25})`;
+    ctx.fillRect(Math.random() * w, Math.random() * h, 1.4, 1.4);
+  }
+  ctx.fillStyle = '#3b2316';
+  ctx.textAlign = 'center';
+  ctx.font = '700 13px "Be Vietnam Pro", Arial, sans-serif';
+  ctx.fillText('✦ CÀO NHẸ TẠI ĐÂY ✦', w / 2, h / 2 + 5);
+
+  ctx.globalCompositeOperation = 'destination-out';
+  let drawing = false, done = false;
+
+  function scratch(e) {
+    if (done) return;
+    const r = canvas.getBoundingClientRect();
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    ctx.beginPath();
+    ctx.arc(x, y, 22, 0, Math.PI * 2);
+    ctx.fill();
+    checkProgress();
+  }
+
+  function checkProgress() {
+    const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    let clear = 0;
+    for (let i = 3; i < data.length; i += 16) { if (data[i] < 30) clear++; }
+    if (clear / (data.length / 16) > 0.35) {
+      done = true;
+      ctx.clearRect(0, 0, w, h);
+      canvas.style.transition = 'opacity .45s';
+      canvas.style.opacity = '0';
+      launchBurstFirework(window.innerWidth * 0.2, window.innerHeight * 0.35);
+      launchBurstFirework(window.innerWidth * 0.8, window.innerHeight * 0.35);
+      setTimeout(() => {
+        canvas.remove();
+        const msg = document.getElementById('heroMessage');
+        msg.classList.add('show');
+        msg.setAttribute('aria-hidden', 'false');
+      }, 450);
+    }
+  }
+
+  canvas.addEventListener('pointerdown', e => { drawing = true; canvas.setPointerCapture(e.pointerId); scratch(e); });
+  canvas.addEventListener('pointermove', e => { if (drawing) scratch(e); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => canvas.addEventListener(ev, () => drawing = false));
+}
+
+// 5. HIỆU ỨNG HIỆN DẦN & LẬT 6 ẢNH KỶ NIỆM
+const observer = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+}), { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+const memoryCards = [...document.querySelectorAll('.memory-flip-card')];
+const openedCards = new Set();
+let memoryEndingTimer = null;
+function updateMemoryProgress() {
+  const count = openedCards.size;
+  const label = document.getElementById('memoryProgressLabel');
+  const bar = document.getElementById('memoryProgressBar');
+  if (label) label.textContent = `${count} / ${memoryCards.length}`;
+  if (bar) bar.style.width = `${memoryCards.length ? count / memoryCards.length * 100 : 0}%`;
+  if (count === memoryCards.length && count > 0 && !memoryEndingTimer) {
+    memoryEndingTimer = setTimeout(() => {
+      const ending = document.getElementById('memoryEnding');
+      if (ending) { ending.classList.add('show'); ending.setAttribute('aria-hidden', 'false'); }
+    }, 900);
+  }
+}
+function flipMemory(card) {
+  const flipped = card.classList.toggle('is-flipped');
+  if (flipped && !openedCards.has(card)) { openedCards.add(card); updateMemoryProgress(); }
+}
+memoryCards.forEach(card => {
+  card.addEventListener('click', () => flipMemory(card));
+  card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flipMemory(card); } });
+});
+
+// 6. ĐẾM NGƯỢC ĐẾN 26/12/2026
+const eventTime = new Date('2026-12-26T17:00:00+07:00').getTime();
+function updateCountdown() {
+  let diff = Math.max(0, eventTime - Date.now());
+  const days = Math.floor(diff / 86400000); diff %= 86400000;
+  const hours = Math.floor(diff / 3600000); diff %= 3600000;
+  const minutes = Math.floor(diff / 60000);
+  const seconds = Math.floor((diff % 60000) / 1000);
+  for (const [id, value] of [['countDays', days], ['countHours', hours], ['countMinutes', minutes], ['countSeconds', seconds]]) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = String(value).padStart(2, '0');
+  }
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// 7. RSVP + LỜI CHÚC: LOGIC NGUYÊN BẢN TỪ INDEX1, CHỈ CHỈNH ĐƯỜNG DẪN ẢNH
+const APP_CONFIG = {
+  paymentDescription: `Chi phí tham gia chương trình **Hội Ngộ** là **... đồng/người**, **bao gồm:
+  - Chi phí nước uống.
+  - Chi phí Tăng 2 sau chương trình.**`,
+  transferSuffix: 'HOI NGO 2026 2027',
+  apiUrl: 'https://script.google.com/macros/s/AKfycbxmzWlK16y6GkpaeoKck35M56Xo7OUgBRDqE51w4w51EacLpCDgKhc75byk27TXbPyJHg/exec'
+};
+// Đường dẫn ảnh lấy nguyên từ file index1 (thư mục ./ANH đặt cạnh file HTML)
+const APP_ANH = {
+  xacNhan: './ANH/10-xac-nhan.jpg',
+  camOn: './ANH/11-cam-on.jpg',
+  qr: './ANH/qr-quy.jpg'
+};
+const appEl = (tag, text) => { const e = document.createElement(tag); if (text != null) e.textContent = text; return e; };
+
+// Gắn ảnh theo data-anh (đầu khúc xác nhận + lời cảm ơn)
+document.querySelectorAll('[data-anh]').forEach(img => {
+  const src = APP_ANH[img.dataset.anh];
+  if (!src) return;
+  img.addEventListener('error', () => { img.hidden = true; });
+  img.src = src;
+});
+// Ảnh polaroid hành trình: ẩn gọn nếu chưa có file, giữ bố cục timeline
+document.querySelectorAll('.polaroid img').forEach(img => {
+  img.addEventListener('error', () => { img.style.visibility = 'hidden'; });
+});
+
+// QR chuyển khoản: đúng đường dẫn ./ANH/qr-quy.jpg của index1
+(() => {
+  const qr = document.getElementById('rsvpQr');
+  if (!qr) return;
+  qr.addEventListener('error', () => {
+    const err = document.getElementById('rsvpQrError');
+    if (err) err.hidden = false;
+    qr.hidden = true;
+  });
+  qr.src = APP_ANH.qr;
+})();
+
+// ===== RSVP: nguyên logic index1 (validate 2 nhánh, nén ảnh minh chứng, gửi Google Sheet) =====
+(() => {
+  const form = document.getElementById('rsvp'); if (!form) return;
+  const $ = id => document.getElementById(id);
+  const pay = $('rsvpPayment'), proof = $('rsvpProof'), preview = $('rsvpPreview'), msg = $('rsvpStatus'), btn = form.querySelector('[type=submit]');
+  let url = '', requestId = '', busy = false;
+  const status = (text, state = '') => { msg.textContent = text; msg.dataset.state = state; };
+  const yes = () => form.querySelector('input[name=attend]:checked')?.value === 'Sẽ tham dự';
+
+  // Chỉ in đậm bằng **...**, không chèn HTML
+  const feeDescription = $('rsvpPaymentDescription');
+  if (feeDescription) {
+    const parts = String(APP_CONFIG.paymentDescription ?? '').split(/(\*\*[^*]+\*\*)/g);
+    feeDescription.replaceChildren(...parts.map(part => {
+      if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+        const bold = document.createElement('strong');
+        bold.textContent = part.slice(2, -2);
+        return bold;
+      }
+      return document.createTextNode(part);
+    }));
+  }
+
+  const nameField = $('rsvpName'), copyButton = $('rsvpCopyTransfer'), transferText = $('rsvpTransferText'), copyStatus = $('rsvpCopyStatus');
+  transferText.textContent = 'NGUYEN VAN A ' + APP_CONFIG.transferSuffix;
+  copyButton.addEventListener('click', async () => {
+    const value = transferText.textContent;
+    try { if (!navigator.clipboard?.writeText) throw Error('Clipboard unavailable'); await navigator.clipboard.writeText(value); copyStatus.textContent = 'Đã sao chép mẫu. Hãy đổi họ tên và kiểm tra cú pháp trước khi chuyển khoản.'; }
+    catch { const tmp = document.createElement('textarea'); tmp.value = value; tmp.style.position = 'fixed'; tmp.style.opacity = '0'; document.body.append(tmp); tmp.select(); let ok = false; try { ok = document.execCommand('copy'); } catch {} tmp.remove(); copyStatus.textContent = ok ? 'Đã sao chép mẫu. Hãy đổi họ tên trước khi chuyển khoản.' : 'Bạn có thể bôi đen và sao chép mẫu ở trên.'; }
+  });
+  $('rsvpCopyAccount').addEventListener('click', async () => {
+    const value = $('rsvpAccountNumber').textContent.trim(), st = $('rsvpAccountCopyStatus');
+    try { if (!navigator.clipboard?.writeText) throw Error('Clipboard unavailable'); await navigator.clipboard.writeText(value); st.textContent = 'Đã sao chép số tài khoản.'; }
+    catch { const tmp = document.createElement('textarea'); tmp.value = value; tmp.style.position = 'fixed'; tmp.style.opacity = '0'; tmp.setAttribute('readonly', ''); document.body.append(tmp); tmp.select(); let ok = false; try { ok = document.execCommand('copy'); } catch {} tmp.remove(); st.textContent = ok ? 'Đã sao chép số tài khoản.' : 'Bạn có thể bôi đen và sao chép số tài khoản ở trên.'; }
+  });
+
+  function clearProof() { if (url) URL.revokeObjectURL(url); url = ''; proof.value = ''; proof.setCustomValidity(''); preview.hidden = true; $('rsvpPreviewImage').removeAttribute('src'); }
+  function sync() {
+    const attending = yes();
+    pay.hidden = !attending; pay.disabled = !attending;
+    proof.required = attending; proof.disabled = !attending;
+    $('rsvpAbsent').hidden = form.querySelector('input[name=attend]:checked')?.value !== 'Tiếc quá';
+    if (!attending) clearProof();
+    copyStatus.textContent = '';
+  }
+  form.addEventListener('change', e => { requestId = ''; if (e.target.name === 'attend') sync(); });
+  form.addEventListener('input', () => { if (!busy) requestId = ''; });
+
+  proof.addEventListener('change', () => {
+    if (url) URL.revokeObjectURL(url); url = ''; preview.hidden = true; proof.setCustomValidity('');
+    const file = proof.files[0]; if (!file) return;
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 10 * 1024 * 1024) { clearProof(); status('Vui lòng chọn ảnh JPG, PNG hoặc WEBP tối đa 10 MB.'); return; }
+    url = URL.createObjectURL(file);
+    $('rsvpPreviewImage').src = url; $('rsvpFileName').textContent = file.name; preview.hidden = false; status('');
+  });
+  $('rsvpRemove').onclick = () => { clearProof(); requestId = ''; };
+
+  const encode = async file => {
+    const src = URL.createObjectURL(file);
+    try {
+      const img = new Image(); img.src = src; await img.decode();
+      if (!img.naturalWidth || !img.naturalHeight) throw Error('Ảnh không hợp lệ.');
+      const scale = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+      const cv = document.createElement('canvas');
+      cv.width = Math.max(1, Math.round(img.naturalWidth * scale));
+      cv.height = Math.max(1, Math.round(img.naturalHeight * scale));
+      const ctx = cv.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.drawImage(img, 0, 0, cv.width, cv.height);
+      for (const quality of [0.86, 0.72, 0.55]) {
+        const data = cv.toDataURL('image/jpeg', quality);
+        if (data.length < 1900000) return data;
+      }
+      throw Error('Ảnh quá lớn sau khi nén. Vui lòng chọn ảnh nhỏ hơn.');
+    } finally { URL.revokeObjectURL(src); }
+  };
+
+  form.onsubmit = async e => {
+    e.preventDefault();
+    if (busy || !form.reportValidity()) return;
+    const data = Object.fromEntries(new FormData(form));
+    if (!String(data.name || '').trim()) { status('Bạn chưa nhập họ và tên.'); return; }
+    if (!APP_CONFIG.apiUrl) { status('Chưa cấu hình đường dẫn Apps Script. Vui lòng báo ban tổ chức.'); return; }
+    if (yes() && !proof.files.length) { status('Vui lòng tải ảnh minh chứng.'); return; }
+
+    busy = true; btn.disabled = true;
+    const controls = Array.from(form.querySelectorAll('input')).filter(x => !x.disabled);
+    const attending = yes(); const selectedFile = proof.files[0];
+    controls.forEach(x => x.disabled = true);
+    $('rsvpRemove').disabled = true;
+    btn.textContent = 'Đang gửi…';
+    status('Đang xử lý, vui lòng không đóng trang.');
+    try {
+      if (!requestId) requestId = globalThis.crypto?.randomUUID?.() || Date.now() + '-' + Math.random().toString(36).slice(2);
+      const payload = { type: 'rsvp', name: data.name.trim(), role: data.role, attend: data.attend, requestId };
+      if (attending) payload.proof = await encode(selectedFile);
+      const response = await fetch(APP_CONFIG.apiUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(payload), redirect: 'follow' });
+      if (!response.ok) throw Error('Máy chủ chưa phản hồi thành công.');
+      const result = await response.json();
+      if (!result.ok) throw Error(result.message || 'Máy chủ chưa xác nhận.');
+      if (attending) form.dispatchEvent(new Event('ants-rsvp-confirmed'));
+      form.reset(); clearProof(); requestId = ''; clearDraftStorage(); sync();
+      if (typeof launchBurstFirework === 'function') launchBurstFirework(window.innerWidth * 0.5, window.innerHeight * 0.4);
+      status(attending ? 'Đã nhận đăng ký và ảnh minh chứng. Ban tổ chức sẽ đối soát thanh toán.' : 'Đã nhận xác nhận không tham dự. Cảm ơn bạn!', 'success');
+    } catch (err) {
+      status('Chưa xác nhận được kết quả gửi. ' + (err instanceof Error ? err.message : '') + ' Bạn có thể thử gửi lại hoặc liên hệ ban tổ chức.');
+    } finally {
+      controls.forEach(x => x.disabled = false);
+      $('rsvpRemove').disabled = false;
+      busy = false; btn.disabled = false; btn.textContent = 'Gửi xác nhận'; sync();
+    }
+  };
+
+  // Bản nháp tự lưu 24 giờ (chỉ lưu chữ, không lưu ảnh minh chứng)
+  const draftKey = 'ants-rsvp-draft-2026-2027-v1', draftTTL = 24 * 60 * 60 * 1000;
+  const draftTitle = $('rsvpDraftTitle'), draftStatus = $('rsvpDraftStatus'), draftClear = $('rsvpClearDraft');
+  const selected = name => form.querySelector('input[name="' + name + '"]:checked')?.value || '';
+  function draftMessage(title, text, hasDraft) { draftTitle.textContent = title; draftStatus.textContent = text; draftClear.hidden = !hasDraft; }
+  function clearDraftStorage() {
+    try { localStorage.removeItem(draftKey); } catch {}
+    draftMessage('Tự động lưu bản nháp', 'Thông tin được giữ trên trình duyệt này tối đa 24 giờ. Bạn có thể chuyển sang ứng dụng ngân hàng rồi quay lại.', false);
+  }
+  function saveDraft() {
+    if (busy) return;
+    const name = nameField.value, role = selected('role'), attend = selected('attend');
+    if (!name.trim() && !role && !attend) { clearDraftStorage(); return; }
+    try {
+      localStorage.setItem(draftKey, JSON.stringify({ name, role, attend, updated: Date.now() }));
+      draftMessage('Đã lưu bản nháp', 'Bạn có thể chuyển sang ứng dụng ngân hàng rồi quay lại. Bản nháp được giữ tối đa 24 giờ trên trình duyệt này; ảnh minh chứng không được lưu khi tải lại trang.', true);
+    } catch {
+      draftMessage('Chưa thể lưu bản nháp', 'Trình duyệt không cho lưu dữ liệu. Hãy giữ tab này mở khi chuyển khoản.', true);
+    }
+  }
+  function restoreDraft() {
+    let data;
+    try { data = JSON.parse(localStorage.getItem(draftKey) || 'null'); } catch { return false; }
+    if (!data || !Number.isFinite(data.updated) || Date.now() - data.updated > draftTTL || Date.now() < data.updated - 60000) { if (data) clearDraftStorage(); return false; }
+    nameField.value = typeof data.name === 'string' ? data.name.slice(0, 80) : '';
+    for (const key of ['role', 'attend']) for (const radio of form.querySelectorAll('input[name="' + key + '"]')) radio.checked = radio.value === data[key];
+    if (!nameField.value.trim() && !selected('role') && !selected('attend')) { clearDraftStorage(); return false; }
+    sync();
+    draftMessage('Đã khôi phục bản nháp', 'Thông tin của bạn vẫn ở đây. Nếu đã chuyển khoản, hãy chọn ảnh minh chứng rồi gửi xác nhận.', true);
+    return true;
+  }
+  form.addEventListener('input', e => { if (e.target.name === 'name') saveDraft(); });
+  form.addEventListener('change', e => { if (['role', 'attend'].includes(e.target.name)) saveDraft(); });
+  draftClear.addEventListener('click', () => { if (busy) return; form.reset(); clearProof(); requestId = ''; clearDraftStorage(); sync(); status('Đã xóa bản nháp.'); });
+  sync();
+  if (restoreDraft()) {
+    const target = yes() ? pay : form;
+    requestAnimationFrame(() => requestAnimationFrame(() => target.scrollIntoView({ behavior: 'instant', block: 'start' })));
+  }
+})();
+
+// ===== LỜI CHÚC: nguyên logic index1 (lưu máy khi chưa có API, gửi Google Sheet khi có) =====
+(() => {
+  const list = document.getElementById('wishes');
+  const wish = document.getElementById('wish');
+  if (!list || !wish) return;
+  const local = () => { try { return JSON.parse(localStorage.getItem('ants-wishes')) || []; } catch (e) { return []; } };
+  const showWishes = a => list.replaceChildren(...(a.length ? a.map(w => {
+    const p = appEl('p');
+    p.append(appEl('b', (w.name || '') + ': '), document.createTextNode(String(w.text ?? '')));
+    return p;
+  }) : [appEl('p', 'Hãy là người đầu tiên gửi lời chúc!')]));
+  if (APP_CONFIG.apiUrl) fetch(APP_CONFIG.apiUrl).then(r => r.json()).then(showWishes).catch(() => showWishes(local())); else showWishes(local());
+  async function send(data) {
+    if (APP_CONFIG.apiUrl) return fetch(APP_CONFIG.apiUrl, { method: 'POST', mode: 'no-cors', body: JSON.stringify(data) });
+    try { localStorage.setItem('ants-last-wish', JSON.stringify(data)); } catch (e) {}
+  }
+  const done = () => APP_CONFIG.apiUrl ? 'Đã gửi. Cảm ơn bạn!' : 'Bản thử: mới lưu trên máy này, ban tổ chức chưa nhận được.';
+  wish.onsubmit = async e => {
+    e.preventDefault();
+    const msg = wish.querySelector('[role=status]'), btn = wish.querySelector('button');
+    const data = { type: 'wish', ...Object.fromEntries(new FormData(wish)) };
+    btn.disabled = true;
+    try {
+      await send(data);
+      msg.textContent = done();
+      if (data.show === 'Tất cả mọi người') {
+        const a = [data, ...local()];
+        try { localStorage.setItem('ants-wishes', JSON.stringify(a)); } catch (x) {}
+        const p = appEl('p');
+        p.append(appEl('b', (data.name || '') + ': '), document.createTextNode(String(data.text || '')));
+        list.prepend(p);
+      }
+      wish.reset();
+    } catch (x) { msg.textContent = 'Chưa gửi được, hãy kiểm tra mạng rồi thử lại.'; }
+    btn.disabled = false;
+  };
+})();
+
+// Nút "Quay lại phong bì" cuối thiệp: cuộn về đầu trang
+const backBtn = document.getElementById('backBtn');
+if (backBtn) backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// 8. HIỆU ỨNG LỀ ĐỘNG: PHÁO HOA & HOA GIẤY ÁNH KIM RƠI MƯỢT 60FPS
+const celebCanvas = document.getElementById('celebrationCanvas');
+const cCtx = celebCanvas.getContext('2d');
+let cw = 0, ch = 0;
+const confetti = [];
+const sparks = [];
+const palette = ['#f5c869', '#ffe59e', '#e86f58', '#f29f67', '#ffffff'];
+
+function resizeCelebration() {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  cw = window.innerWidth;
+  ch = window.innerHeight;
+  celebCanvas.width = cw * dpr;
+  celebCanvas.height = ch * dpr;
+  cCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener('resize', resizeCelebration);
+resizeCelebration();
+
+// Tạo hoa giấy / đốm sáng bay ở hai bên lề
+const confettiCount = cw < 768 ? 42 : 92;
+for (let i = 0; i < confettiCount; i++) {
+  confetti.push({
+    x: Math.random() * cw,
+    y: Math.random() * ch,
+    w: Math.random() * 6 + 3,
+    h: Math.random() * 10 + 4,
+    vy: Math.random() * 0.75 + 0.35,
+    vx: (Math.random() - 0.5) * 0.5,
+    rot: Math.random() * Math.PI * 2,
+    vRot: (Math.random() - 0.5) * 0.04,
+    color: palette[Math.floor(Math.random() * palette.length)],
+    alpha: Math.random() * 0.55 + 0.25
+  });
+}
+
+// Hạt vàng lấp lánh bay chậm ở hai rìa (gold dust)
+const embers = [];
+const emberCount = cw < 768 ? 18 : 36;
+for (let i = 0; i < emberCount; i++) {
+  embers.push({
+    x: Math.random() * cw,
+    y: Math.random() * ch,
+    r: Math.random() * 2.2 + 0.8,
+    vy: -(Math.random() * 0.45 + 0.14),
+    vx: (Math.random() - 0.5) * 0.28,
+    alpha: Math.random() * 0.5 + 0.22,
+    tw: Math.random() * Math.PI * 2
+  });
+}
+
+function launchBurstFirework(x, y) {
+  const count = cw < 768 ? 24 : 38;
+  for (let i = 0; i < count; i++) {
+    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+    const speed = Math.random() * 3.8 + 1.4;
+    sparks.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 1,
+      decay: Math.random() * 0.018 + 0.014,
+      color: palette[Math.floor(Math.random() * palette.length)],
+      size: Math.random() * 2.4 + 1.2
+    });
+  }
+}
+
+// Tự động bắn pháo hoa nhẹ dày hơn ở 2 bên lề ngoài khung chính trên màn hình rộng
+setInterval(() => {
+  if (document.hidden) return;
+  const sideMargin = Math.max(40, (cw - 860) / 2);
+  const sideFire = () => {
+    const isLeft = Math.random() > 0.5;
+    const fx = cw > 940
+      ? (isLeft ? Math.random() * sideMargin : cw - Math.random() * sideMargin)
+      : Math.random() * cw;
+    const fy = Math.random() * (ch * 0.6) + 50;
+    launchBurstFirework(fx, fy);
+  };
+  sideFire();
+  if (Math.random() < 0.35) sideFire();
+}, 1500);
+
+function animateCelebration() {
+  cCtx.clearRect(0, 0, cw, ch);
+
+  // Vẽ hoa giấy ánh kim
+  for (const p of confetti) {
+    p.y += p.vy;
+    p.x += p.vx + Math.sin(p.y * 0.015) * 0.3;
+    p.rot += p.vRot;
+    if (p.y > ch + 20) { p.y = -15; p.x = Math.random() * cw; }
+    if (p.x < -20) p.x = cw + 15;
+    if (p.x > cw + 20) p.x = -15;
+
+    cCtx.save();
+    cCtx.translate(p.x, p.y);
+    cCtx.rotate(p.rot);
+    cCtx.globalAlpha = p.alpha;
+    cCtx.fillStyle = p.color;
+    cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+    cCtx.restore();
+  }
+
+  // Vẽ tia pháo hoa
+  for (let i = sparks.length - 1; i >= 0; i--) {
+    const s = sparks[i];
+    s.x += s.vx;
+    s.y += s.vy;
+    s.vy += 0.04;
+    s.vx *= 0.98;
+    s.life -= s.decay;
+    if (s.life <= 0) { sparks.splice(i, 1); continue; }
+
+    cCtx.save();
+    cCtx.globalAlpha = s.life;
+    cCtx.fillStyle = s.color;
+    cCtx.beginPath();
+    cCtx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+    cCtx.fill();
+    cCtx.restore();
+  }
+
+  // Hạt vàng lấp lánh bay lên
+  for (const e of embers) {
+    e.y += e.vy;
+    e.x += e.vx + Math.sin(e.y * 0.02) * 0.25;
+    e.tw += 0.04;
+    if (e.y < -12) { e.y = ch + 10; e.x = Math.random() * cw; }
+    const glow = e.alpha * (0.6 + 0.4 * Math.sin(e.tw));
+    cCtx.save();
+    cCtx.globalAlpha = glow;
+    cCtx.fillStyle = '#f7d996';
+    cCtx.beginPath();
+    cCtx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+    cCtx.fill();
+    cCtx.globalAlpha = glow * 0.35;
+    cCtx.beginPath();
+    cCtx.arc(e.x, e.y, e.r * 3, 0, Math.PI * 2);
+    cCtx.fill();
+    cCtx.restore();
+  }
+
+  requestAnimationFrame(animateCelebration);
+}
+requestAnimationFrame(animateCelebration);
+</script>
+</body>
+</html>
