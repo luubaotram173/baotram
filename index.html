@@ -1017,6 +1017,109 @@ footer strong { display: block; color: var(--gold); letter-spacing: 0.28em; marg
 }
 .scroll-lock-hint.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 .scroll-lock-hint .lock-ico { font-size: 1rem; }
+
+/* ===== NÂNG CẤP THƯ MỜI: khung thiệp kỷ niệm có lớp viền, huy hiệu và hoa văn ===== */
+.invitation-letter-card {
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(30px, 6vw, 54px);
+  border: 1px solid #c18b38;
+  outline: 1px solid rgba(255, 230, 173, .72);
+  outline-offset: 5px;
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.96), transparent 48%),
+    linear-gradient(145deg, #fffdf6 0%, #fff7e8 52%, #f6e6c9 100%);
+  box-shadow: 0 25px 70px rgba(0,0,0,.58), 0 0 35px rgba(242,195,107,.12);
+}
+.invitation-letter-card::before,
+.invitation-letter-card::after {
+  content: "✦  ❧  ✦";
+  position: absolute;
+  z-index: -1;
+  color: rgba(160, 105, 38, .22);
+  font: 1.2rem 'Lora', serif;
+  letter-spacing: .55em;
+  pointer-events: none;
+}
+.invitation-letter-card::before { top: 17px; left: 22px; }
+.invitation-letter-card::after { bottom: 17px; right: 22px; transform: rotate(180deg); }
+.invitation-letter-card .letter-badge {
+  position: relative;
+  padding: 8px 19px;
+  margin-bottom: 20px;
+  background: linear-gradient(110deg, #71151c, #a52b2b 55%, #76151c);
+  border: 1px solid #d5a452;
+  box-shadow: 0 5px 15px rgba(113,21,28,.22), inset 0 1px rgba(255,255,255,.2);
+  letter-spacing: .18em;
+}
+.invitation-letter-card .letter-badge::before,
+.invitation-letter-card .letter-badge::after {
+  content: "✧";
+  color: #f8d98f;
+  margin: 0 8px;
+}
+.invitation-letter-card h3 {
+  max-width: 590px;
+  margin: 0 auto 22px;
+  text-shadow: 0 2px 0 rgba(255,255,255,.85);
+}
+.invitation-quote {
+  position: relative;
+  margin: 24px 0 25px;
+  padding: 25px clamp(18px, 3vw, 30px);
+  border: 1px solid #e1c18a;
+  border-left: 4px solid #8f1d22;
+  border-right: 4px solid #8f1d22;
+  background:
+    radial-gradient(circle at 10% 15%, rgba(255,255,255,.7), transparent 35%),
+    linear-gradient(135deg, #f9edda, #f4dfb9);
+  box-shadow: inset 0 1px rgba(255,255,255,.75), 0 8px 22px rgba(99,56,24,.08);
+}
+.invitation-quote::before {
+  content: "❝";
+  display: block;
+  color: #b8873e;
+  font: 700 2.5rem/ .8 'Lora', serif;
+  margin-bottom: 8px;
+}
+.invitation-letter-card p { position: relative; z-index: 1; }
+.invitation-letter-card .letter-sign {
+  position: relative;
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px dashed #cfa35c;
+}
+.invitation-letter-card .letter-sign::before {
+  content: "✦  ✦  ✦";
+  display: block;
+  margin: -5px 0 12px;
+  color: #b8873e;
+  font-size: .82rem;
+  letter-spacing: .5em;
+}
+.invitation-letter-card .letter-sign::after {
+  content: "ANT HOUSE  ·  TOGETHER AGAIN";
+  display: block;
+  margin-top: 10px;
+  color: #9a7440;
+  font: 800 .58rem 'Be Vietnam Pro', sans-serif;
+  letter-spacing: .22em;
+}
+@media (max-width: 520px) {
+  .invitation-letter-card { margin-left: 8px; margin-right: 8px; padding: 30px 20px; }
+  .invitation-letter-card::before { left: 12px; }
+  .invitation-letter-card::after { right: 12px; }
+}
+/* Chuyển động nhẹ, tránh hiệu ứng nặng trên thiết bị yếu */
+html { scroll-behavior: auto; }
+body { overscroll-behavior-y: none; }
+#celebrationCanvas { contain: strict; }
+@media (prefers-reduced-motion: reduce) {
+  .orbit, .spark-node, .envelope { animation: none !important; }
+  .memory-flip-inner, .invitation-letter-card, .open-btn { transition-duration: .01ms !important; }
+}
+
 </style>
 </head>
 <body>
@@ -1432,7 +1535,11 @@ const ScrollGuard = (() => {
     read: ' Chạm nút "ĐỌC THƯ MỜI CHI TIẾT" để mở thư và tiếp tục.',
     gallery: '🔒 Hãy lật đủ 6/6 ảnh kỷ niệm ở thanh tiến trình rồi mới cuộn tiếp được nhé.'
   };
-  function enforce() { if (maxY != null && window.scrollY > maxY) window.scrollTo(0, maxY); }
+  function enforce() {
+    if (maxY != null && window.scrollY > maxY + 1) {
+      window.scrollTo({ top: maxY, left: 0, behavior: 'instant' });
+    }
+  }
   function syncHint() {
     const locked = maxY != null && locks.size > 0;
     if (hint) {
@@ -1462,8 +1569,21 @@ const ScrollGuard = (() => {
   }, { passive: false });
   document.addEventListener('wheel', e => {
     if (maxY == null || !e.target.closest) return;
-    if (e.target.closest('textarea, input, .wishes')) return;
-    if (e.deltaY > 0 && window.scrollY >= maxY - 2) e.preventDefault();
+    if (e.target.closest('textarea, input, .wishes, #rsvp')) return;
+    if (e.deltaY > 0 && window.scrollY >= maxY - 3) {
+      e.preventDefault();
+      window.scrollTo({ top: maxY, left: 0, behavior: 'instant' });
+    }
+  }, { passive: false });
+  // Chặn phím cuộn và kéo phím điều hướng qua khỏi mốc khóa.
+  document.addEventListener('keydown', e => {
+    if (maxY == null || e.altKey || e.ctrlKey || e.metaKey) return;
+    const scrollKeys = ['ArrowDown', 'PageDown', ' ', 'End'];
+    if (scrollKeys.includes(e.key) && window.scrollY >= maxY - 3 &&
+        !e.target.closest('textarea, input, select, button, .wishes, #rsvp')) {
+      e.preventDefault();
+      window.scrollTo({ top: maxY, left: 0, behavior: 'instant' });
+    }
   }, { passive: false });
   return { add, remove, refresh: recompute };
 })();
@@ -1630,6 +1750,7 @@ function updateMemoryProgress() {
   if (bar) bar.style.width = `${memoryCards.length ? count / memoryCards.length * 100 : 0}%`;
   if (count === memoryCards.length && count > 0) {
     ScrollGuard.remove('gallery'); // đủ 6/6 tự mở khóa cuộn
+    galleryGateArmed = false;
     if (!memoryEndingTimer) {
       memoryEndingTimer = setTimeout(() => {
         const ending = document.getElementById('memoryEnding');
@@ -1647,23 +1768,32 @@ memoryCards.forEach(card => {
   card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flipMemory(card); } });
 });
 
-// Khóa cuộn xuống ngay tại thanh tiến trình kỷ niệm (chưa lật đủ 6/6 không qua được; cuộn lên vẫn xem ảnh lại được)
+// Khóa cứng tại thanh tiến trình "KỶ NIỆM BẠN ĐÃ KHÁM PHÁ".
+// Khi người xem chạm tới khu vực này, mốc cuộn được giữ nguyên kể cả khi observer đổi trạng thái.
 const progressEl = document.querySelector('.memory-progress');
-const galleryObserver = new IntersectionObserver(entries => {
-  entries.forEach(en => {
-    if (en.isIntersecting && openedCards.size < memoryCards.length) {
-      ScrollGuard.add('gallery', elementBottomLockY(en.target));
-    } else {
-      ScrollGuard.remove('gallery');
-    }
-  });
-}, { threshold: 0.35, rootMargin: '0px 0px -6% 0px' });
-if (progressEl) galleryObserver.observe(progressEl);
-window.addEventListener('resize', () => {
-  if (openedCards.size < memoryCards.length && progressEl && progressEl.getBoundingClientRect().top < window.innerHeight) {
-    ScrollGuard.add('gallery', elementBottomLockY(progressEl));
+let galleryGateArmed = false;
+function galleryLockY() {
+  if (!progressEl) return 0;
+  const rect = progressEl.getBoundingClientRect();
+  const absoluteTop = rect.top + window.scrollY;
+  // Giữ dòng tiêu đề tiến trình ở khoảng 2/3 màn hình, dễ nhìn và đủ chỗ thao tác lật ảnh.
+  return Math.max(0, absoluteTop - window.innerHeight * 0.68);
+}
+function armGalleryGate() {
+  if (galleryGateArmed || openedCards.size >= memoryCards.length || !progressEl) return;
+  const rect = progressEl.getBoundingClientRect();
+  if (rect.top <= window.innerHeight * 0.82) {
+    galleryGateArmed = true;
+    ScrollGuard.add('gallery', galleryLockY());
   }
+}
+window.addEventListener('scroll', armGalleryGate, { passive: true });
+window.addEventListener('resize', () => {
+  if (galleryGateArmed && openedCards.size < memoryCards.length && progressEl) {
+    ScrollGuard.add('gallery', galleryLockY());
+  } else armGalleryGate();
 });
+armGalleryGate();
 
 // 6. ĐẾM NGƯỢC ĐẾN 26/12/2026
 const eventTime = new Date('2026-12-26T17:00:00+07:00').getTime();
@@ -1962,7 +2092,7 @@ const rockets = [], particles = [], rings = [], embers = [];
 const palette = ['#ffd873', '#fff3c4', '#ffb35c', '#ff7a5c', '#ffffff', '#f6c15b', '#ffe9a8', '#ff9d76'];
 
 function resizeCelebration() {
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const dpr = Math.min(1.5, window.devicePixelRatio || 1);
   cw = window.innerWidth;
   ch = window.innerHeight;
   celebCanvas.width = cw * dpr;
@@ -1987,12 +2117,13 @@ for (let i = 0; i < emberCount; i++) {
 }
 
 function explode(x, y, big) {
-  rings.push({ x, y, r: 5, alpha: big ? 0.6 : 0.38, decay: big ? 0.04 : 0.05 });
-  const count = big ? (cw < 768 ? 48 : 72) : (cw < 768 ? 26 : 38);
+  rings.push({ x, y, r: 5, alpha: big ? 0.82 : 0.62, decay: big ? 0.035 : 0.043 });
+  const count = big ? (cw < 768 ? 34 : 52) : (cw < 768 ? 20 : 30);
   const base = palette[(Math.random() * palette.length) | 0];
   for (let i = 0; i < count; i++) {
     const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
     const speed = Math.random() * (big ? 4.6 : 3.2) + (big ? 1.5 : 1.0);
+    if (particles.length >= 420) particles.splice(0, Math.min(80, particles.length - 340));
     particles.push({
       x, y, px: x, py: y,
       vx: Math.cos(angle) * speed,
@@ -2022,7 +2153,7 @@ setInterval(() => {
   if (document.hidden) return;
   launchRocket();
   if (Math.random() < 0.4) launchRocket();
-}, 2100);
+}, 2700);
 
 function animateCelebration() {
   cCtx.clearRect(0, 0, cw, ch);
@@ -2046,8 +2177,8 @@ function animateCelebration() {
     g.r += 2.6; g.alpha -= g.decay;
     if (g.alpha <= 0) { rings.splice(i, 1); continue; }
     cCtx.save();
-    cCtx.globalAlpha = Math.max(0, g.alpha) * 0.55;
-    cCtx.strokeStyle = '#ffe9a8'; cCtx.lineWidth = 1.6;
+    cCtx.globalAlpha = Math.max(0, g.alpha) * 0.82;
+    cCtx.strokeStyle = '#fff6d5'; cCtx.lineWidth = 2.2;
     cCtx.beginPath(); cCtx.arc(g.x, g.y, g.r, 0, Math.PI * 2); cCtx.stroke();
     cCtx.restore();
   }
@@ -2069,8 +2200,8 @@ function animateCelebration() {
     cCtx.globalAlpha = alpha * 0.32;
     cCtx.strokeStyle = s.color; cCtx.lineWidth = s.size * 0.7; cCtx.lineCap = 'round';
     cCtx.beginPath(); cCtx.moveTo(s.px, s.py); cCtx.lineTo(s.x, s.y); cCtx.stroke();
-    cCtx.globalAlpha = alpha * 0.26; cCtx.fillStyle = s.color;
-    cCtx.beginPath(); cCtx.arc(s.x, s.y, s.size * 3.4 * depth, 0, Math.PI * 2); cCtx.fill();
+    cCtx.globalAlpha = alpha * 0.48; cCtx.fillStyle = s.color;
+    cCtx.beginPath(); cCtx.arc(s.x, s.y, s.size * 4.2 * depth, 0, Math.PI * 2); cCtx.fill();
     cCtx.globalAlpha = alpha; cCtx.fillStyle = s.color;
     cCtx.beginPath(); cCtx.arc(s.x, s.y, s.size * depth, 0, Math.PI * 2); cCtx.fill();
     cCtx.globalAlpha = alpha * 0.92; cCtx.fillStyle = '#ffffff';
@@ -2095,9 +2226,21 @@ function animateCelebration() {
     cCtx.restore();
   }
 
-  requestAnimationFrame(animateCelebration);
 }
-requestAnimationFrame(animateCelebration);
+let celebrationRunning = false;
+function startCelebrationLoop() {
+  if (celebrationRunning || document.hidden) return;
+  celebrationRunning = true;
+  requestAnimationFrame(function frame() {
+    if (document.hidden) { celebrationRunning = false; return; }
+    animateCelebration();
+    requestAnimationFrame(frame);
+  });
+}
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) startCelebrationLoop();
+});
+startCelebrationLoop();
 </script>
 </body>
 </html>
